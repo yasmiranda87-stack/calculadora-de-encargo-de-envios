@@ -6,11 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#103f34" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Envíos Panamá" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <title>Envíos Panamá · Calculadora de encargo</title>
+    <title>Envíos Panamá · 2.0</title>
     <style>
       :root {
         --bg: #eef2ee;
@@ -264,6 +265,100 @@
         .form-grid {gap:10px}
         .actions .btn {font-size:.92rem;padding:10px}
       }
+      .headTitle {display:flex;flex-direction:column;min-width:0}
+      .headTitle small {font-size:.74rem}
+      header h1 {font-size:clamp(1rem,4.6vw,1.3rem);line-height:1.2}
+      #new {padding:8px 11px;font-size:.86rem;flex:0 0 auto;font-weight:700;min-height:44px}
+      nav {gap:2px;display:grid;grid-template-columns:.95fr 1.35fr 1fr 1fr 1fr}
+      nav button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.8rem;min-width:0;padding:6px 1px}
+      nav svg {width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+      .wrap {max-width:940px}
+      .line {flex-wrap:wrap}
+      .heading {font-size:1.12rem;letter-spacing:-.02em;margin:0}
+      .hero #title {max-width:72%;font-size:1.12rem}
+      .hero {background:linear-gradient(133deg,#103b32,#115343);margin-bottom:12px}
+      .hero .line {gap:4px}
+      .hero .spent {margin:14px 0 10px}
+      .hero #balance {font-size:clamp(1.34rem,6.5vw,2rem)}
+      .hero #balanceLabel {font-size:.86rem}
+      .hero p {margin:8px 0 0}
+      .hero .statusline {margin-top:3px;color:#d0f7e5;font-size:.86rem}
+      .flag {padding:5px 9px;border-radius:7px;font-size:.78rem;font-weight:650;background:var(--green-soft);color:var(--green-dark)}
+      .flag[data-state=transit] {background:#d8e9ff;color:#144573}
+      .flag[data-state=received],.wait {background:#ffedc8;color:#623e08}
+      .flag[data-state=closed] {background:#dfe6e3;color:#203932}
+      .ledger {display:grid;gap:7px;font-size:.92rem;font-variant-numeric:tabular-nums}
+      .ledger>div {display:flex;gap:4px 10px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+      .ledger>div>span {flex:1 1 118px}
+      .ledger>div>b {margin-left:auto;text-align:right}
+      .ledger .total {border-top:1px solid var(--line);padding-top:8px;margin-top:2px;font-weight:700}
+      .hero .ledger .total {border-color:#ffffff4a}
+      .ledger .subtle {color:var(--ink-soft);font-size:.85rem}
+      .hero .ledger .subtle {color:#ffe0a1}
+      .ledger .bottomline {font-weight:700;font-size:1rem;border-radius:10px;background:var(--surface-2);padding:10px}
+      .ledger .bottomline.good {background:var(--green-soft);color:var(--green-dark)}
+      .ledger .bottomline.bad {background:var(--red-soft);color:var(--red)}
+      .ledger .bottomline.wait {background:var(--amber-soft);color:var(--ink)}
+      .ledger .bottomline b {font-size:1.22rem;line-height:1.2}
+      #profitCard h2 {margin-bottom:11px}
+      #conclusion {font-size:.92rem;margin:10px 0 0;font-weight:550}
+      #vSub {font-size:.84rem;color:var(--ink-soft);margin:6px 0 0}
+      #vSub:empty {display:none}
+      .tier {font-weight:700;color:var(--green-dark);letter-spacing:.08em;text-transform:uppercase;font-size:.74rem;margin:5px 0 9px}
+      .tier small {font-size:.74rem;font-weight:500;text-transform:none;letter-spacing:0}
+      #section2 {margin-top:18px;scroll-margin-top:85px}
+      .notice {font-size:.88rem;padding:11px 12px;border-radius:10px;margin:10px 0;background:var(--surface-2)}
+      .notice.wait {background:var(--amber-soft);color:var(--ink)}
+      .notice.good {background:var(--green-soft);color:var(--green-dark)}
+      .fieldGroup {padding:12px;border:1px solid var(--line);border-radius:12px;min-width:0;margin:10px 0}
+      input[type=date],input[type=password],input[type=search],input[type=file] {box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0;min-height:44px;border:1px solid var(--line);background:var(--surface-2);font:inherit;font-size:1rem;color:var(--ink);border-radius:9px;padding:8px}
+      .fieldGroup label {color:var(--ink)}
+      #settings label {display:flex;flex-direction:column;justify-content:flex-end}
+      input:disabled,select:disabled {opacity:1;-webkit-text-fill-color:currentColor}
+      button:disabled {cursor:default;opacity:.52}
+      .item .ledger {margin-top:8px}
+      .item .line {flex-wrap:wrap}
+      .item .line strong {flex:1 1 114px}
+      .item .line b {flex:0 0 auto}
+      .item .pair {gap:8px}
+      .item h3 {margin:0}
+      .item {padding-bottom:4px}
+      #historyList article {padding:14px 0;border-top:1px solid var(--line);margin-top:12px}
+      #historyList h3 {margin:6px 0}
+      .card .wide {width:100%;margin-top:10px}
+      .minor {font-size:.85rem;color:var(--ink-soft)}
+      .mutedLine {font-size:.86rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;color:var(--ink-soft)}
+      #status {font-size:.97rem;max-width:100%}
+      #reviewList {font-size:.91rem;padding-left:19px;margin:10px 0}
+      #events {font-size:.86rem;padding-left:18px}
+      #events li {margin-bottom:6px}
+      #codeOut {display:block;overflow-wrap:anywhere;user-select:all;font-size:1rem}
+      .check {display:flex;align-items:center;gap:9px;font-size:.92rem;color:var(--ink);margin:10px 0}
+      .check input {width:20px;height:20px;flex:none}
+      dialog {width:min(420px,94%);max-height:85dvh;border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--surface);color:var(--ink)}
+      dialog::backdrop {background:#09261fd1}
+      .closed #add,.closed #btnAdd,.closed #rename,.closed #zeroOthers,.closed #localAdd,.closed [data-edit],.closed [data-del],.closed #editor {display:none!important}
+      #syncStatus {font-size:.8rem}
+      .wrap .quick {min-height:40px;font-size:.85rem}
+      #analysisJump {text-align:left;display:flex;justify-content:space-between;width:100%;align-items:center}
+      #analysisJump span {font-size:1.3rem}
+      .viewNote {margin-top:12px}
+      @media(max-width:400px){ nav button{font-size:.75rem} .headTitle small{font-size:.72rem}#new {font-size:.8rem;padding:8px}header,header .pair{gap:6px} }
+      @media(max-width:355px){nav button{font-size:.7rem}header img{width:29px;height:29px}#new{padding:6px} .ledger{font-size:.86rem}}
+      .neutral {color:#b46c04}
+      .hero .ledger .subtle {font-size:.8rem;padding-left:12px;color:#b7e3d3}
+      #balance {overflow-wrap:anywhere}
+      .hero .budget-head input:disabled {color:white}
+      #start .actions {margin-bottom:8px}
+      #start h2 {font-size:1.23rem}
+      #start .card-sub {margin-top:8px}
+      #status, #dateEdit {margin-bottom:10px}
+      #dialogText {line-height:1.55;margin-top:10px}
+      #settings .fieldGroup {margin:0}
+      #expenses,#editor,#closePanel {scroll-margin-top:80px}
+      .hero #title, .item, #historyList, #dialogTitle {overflow-wrap:anywhere}
+      #start,#profitCard,#expenses,#closePanel,#listSection {margin:0 0 14px}
+      .form-grid > * {min-width:0}
     </style>
   </head>
   <body>
@@ -271,44 +366,52 @@
       <header>
         <div class="pair">
           <img src="./apple-touch-icon.png" width="36" height="36" alt="">
-          <h1>Envíos Panamá</h1>
+          <div class="headTitle"><h1>Envíos Panamá</h1><small>Mis cuentas · v2.0</small></div>
         </div>
-        <span class="test">v1.1</span>
+        <button id="new" class="btn-primary">＋ Nuevo envío</button>
       </header>
       <nav aria-label="Vistas">
-        <button data-view="home" aria-pressed="true">Inicio</button>
-        <button data-view="analysis" aria-pressed="false">Análisis detallado</button>
-        <button data-view="history" aria-pressed="false">Historial</button>
+        <button data-view="home"><svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Inicio</button>
+        <button data-view="active"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5v10l-10 5-10-5ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg>Mis envíos</button>
+        <button data-view="analysis"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M8 16V9m5 7V4m5 12v-6"/></svg>Análisis</button>
+        <button data-view="history"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2"/></svg>Historial</button>
+        <button data-view="config" aria-label="Configuración"><svg viewBox="0 0 24 24"><path d="M4 6h6m4 0h6M4 12h11m4 0h1M4 18h2m4 0h10"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>Ajustes</button>
       </nav>
+      <div class="mutedLine"><span id="syncStatus" role="status"></span><span id="offlineStatus"></span></div>
       <div id="warning" class="callout" role="alert" hidden></div>
-      <main id="shipment">
-        <section class="hero" aria-label="Resumen del envío">
+      <div id="notice" class="notice" role="status" hidden></div>
+      <section class="card" id="start" hidden>
+        <p class="tier">Envíos Panamá · 2.0</p>
+        <h2>¿Cuánto tienes para este envío?</h2>
+        <p class="card-sub">Incluye las compras y todos los gastos hasta la entrega en Ciego.</p>
+        <form id="newForm" novalidate>
+          <div class="form-grid">
+            <label class="full">Nombre del envío<input id="newName" type="text" maxlength="72" placeholder="Ej. Panamá · diciembre"></label>
+            <label>Presupuesto · USD<input id="newAmount" type="text" inputmode="decimal" placeholder="Importe"></label>
+            <label>Fecha<input id="newDate" type="date"></label>
+          </div>
+          <p id="newError" role="alert" class="neg"></p>
+          <div class="actions"><button id="cancelNew" type="button">Cancelar</button><button class="btn btn-primary">Crear envío</button></div>
+        </form>
+        <button id="pairShortcut" class="textBtn wide">Vincular con otro dispositivo</button>
+      </section>
+      <main id="shipment" hidden>
+        <section class="hero" aria-label="Mis cuentas">
           <div class="line"><h2 id="title"></h2><button id="rename" class="textBtn">Renombrar</button></div>
+          <div class="line statusline"><span id="shipDate"></span><span class="flag" id="statusBadge"></span></div>
           <div id="demoNote" hidden>SIMULACIÓN · Datos de ejemplo</div>
           <div class="budget-head">
-            <label>Presupuesto · USD<input id="budget" type="text" inputmode="decimal" autocomplete="off" placeholder="Indicar monto"></label>
+            <label>Presupuesto inicial · USD<input id="budget" type="text" inputmode="decimal" autocomplete="off" placeholder="Indicar monto"></label>
             <div aria-live="polite"><small id="balanceLabel">Te queda</small><strong id="balance"></strong></div>
           </div>
           <div class="spent" aria-hidden="true"><span id="spentBar"></span></div>
-          <div class="figures">
-            <div><small>Compra de artículos</small><strong id="merc"></strong></div>
-            <div><small>Gastos del envío</small><strong id="expensesSum"></strong></div>
-            <div><small id="costLabel">Inversión total</small><strong id="stCostoUsd"></strong></div>
-            <div><small id="salesLabel">Ventas previstas</small><strong id="stIngresoUsd"></strong></div>
-          </div>
-          <div class="profit-row"><span id="profitLabel">Ganancia prevista</span><strong id="vBig" aria-live="polite"></strong></div>
-          <div id="ownResult" aria-live="polite" hidden>
-            <div class="line"><span>Consumo propio con gastos</span><strong id="ownCost"></strong></div>
-            <div class="line"><span id="afterLabel"></span><strong id="afterOwn"></strong></div>
-            <small id="coverage"></small>
-          </div>
+          <div class="ledger" id="accounts"></div>
           <p id="pending"></p>
-          <p id="vSub"></p>
-          <details><summary>¿Cómo se calcula?</summary>
-            <p>El presupuesto cubre la compra de artículos y los gastos del envío, incluida la agencia. Su suma es la inversión. Se descuenta una sola vez, aunque todavía no hayas vendido nada.</p>
-            <p>Las ventas previstas son lo que cobrarías al vender todas las unidades con precio. Para calcular la ganancia se resta su costo en Cuba y, si los indicaste, la reserva y los gastos de venta.</p>
-            <p>El consumo propio ya está en la inversión. Para ver si se paga con las ventas, a la ganancia del negocio le restamos el costo de tus artículos personales con su parte del envío. Las compras en Cuba se llevan aparte.</p>
-          </details>
+        </section>
+        <section class="card" id="profitCard">
+          <h2>¿Cuánto voy a ganar?</h2>
+          <div class="ledger" id="earnings"></div>
+          <p id="conclusion" aria-live="polite"></p><p id="vSub"></p>
         </section>
         <button id="add" class="btn btn-primary">＋ Anotar artículo</button>
         <form id="editor" hidden novalidate>
@@ -346,18 +449,27 @@
         </section>
         <section class="card" id="expenses">
           <div class="line"><h2>Gastos del envío</h2><b id="feeTotal"></b></div>
-          <p class="card-sub">Importes en USD. Escribe 0 si no te cobran.</p>
+          <p class="card-sub">Un campo vacío queda pendiente. Escribe 0 si ya sabes que no te cobran.</p>
           <div class="form-grid" id="settings">
             <label>Paquete<select id="pack"><option value="20">20 kg</option><option value="10">10 kg</option></select></label>
-            <label>Agencia<input id="inEnvio" type="text" inputmode="decimal" placeholder="Por cotizar"></label>
-            <label>Gestora<input id="inMensajera" type="text" inputmode="decimal" placeholder="Por confirmar"></label>
-            <label>Entrega en Cuba<input id="delivery" type="text" inputmode="decimal"></label>
-            <label>Comisión de envío de dinero (%)<input id="commission" type="text" inputmode="decimal"></label>
-            <label id="sentField">Dinero enviado<input id="sent" type="text" inputmode="decimal" placeholder="Sin la comisión"></label>
-            <label id="rateField">CUP por USD<input id="tasa" type="text" inputmode="decimal" placeholder="Tasa de reposición"></label>
-            <label class="extended">Comisión fija adicional<input id="wu" type="text" inputmode="decimal"></label>
-            <label class="extended">Aduana<input id="aduana" type="text" inputmode="decimal"></label>
-            <label class="extended">Otros gastos<input id="inOtros" type="text" inputmode="decimal"></label>
+            <label>Agencia · USD<input id="inEnvio" type="text" inputmode="decimal" placeholder="Pendiente"></label>
+            <label>Gestora · USD<input id="inMensajera" type="text" inputmode="decimal" placeholder="Pendiente"></label>
+            <label>Comisión de envío de dinero (%)<input id="commission" type="text" inputmode="decimal" placeholder="Pendiente"></label>
+            <label id="sentField" class="full">Dinero enviado sin comisión · USD<input id="sent" type="text" inputmode="decimal" placeholder="Importe enviado"></label>
+            <div class="fieldGroup full">
+              <label>Transporte de entrega en Ciego<select id="deliveryMode"><option value="pending">Pendiente de confirmar</option><option value="free">Sin costo</option><option value="paid">Con costo</option></select></label>
+              <div class="form-grid" id="deliveryFields" hidden>
+                <label>Importe<input id="delivery" type="text" inputmode="decimal" placeholder="Importe"></label>
+                <label>Moneda<select id="deliveryCurrency"><option>USD</option><option>CUP</option></select></label>
+              </div>
+              <p class="hint" id="deliveryNote"></p>
+            </div>
+            <label id="rateField" class="full">Tasa de este envío · CUP por USD<input id="tasa" type="text" inputmode="decimal" placeholder="Ej. 1000"></label>
+            <label>Comisión fija · USD<input id="wu" type="text" inputmode="decimal" placeholder="Pendiente"></label>
+            <label>Aduana · USD<input id="aduana" type="text" inputmode="decimal" placeholder="Pendiente"></label>
+            <label class="full">Otros gastos · USD<input id="inOtros" type="text" inputmode="decimal" placeholder="Pendiente"></label>
+            <label class="full">Detalle de otros gastos<input id="expenseNote" type="text" maxlength="240" placeholder="Opcional"></label>
+            <button type="button" class="full quick" id="zeroOthers">Confirmar gastos pendientes sin costo</button>
             <label class="extended">Repartir flete<select id="metodo"><option value="auto">Peso si está completo</option><option value="peso">Solo por peso</option><option value="valor">Por valor</option></select></label>
             <label class="extended">Reserva sobre costo (%)<input id="reserva" type="text" inputmode="decimal"></label>
             <label class="extended">Gasto de venta (%)<input id="venta" type="text" inputmode="decimal"></label>
@@ -367,7 +479,26 @@
           <p id="methodNote" class="hint"></p>
           <p class="extended hint">El flete se reparte entre todos los artículos. Los demás gastos se distribuyen por valor de compra. La reserva se aparta de la ganancia y el gasto de venta se descuenta de cada cobro.</p>
         </section>
-        <div class="extended">
+        <section id="closePanel" class="card">
+          <div class="line"><h2>Estado del envío</h2><b id="closeAmount"></b></div>
+          <label>Fecha del envío<input id="dateEdit" type="date"></label><label id="stageWrap">Etapa<select id="status"><option value="prep">En preparación</option><option value="transit">En tránsito</option><option value="received">Recibido · Pendiente de cierre</option></select></label>
+          <div id="closeNote"></div>
+          <ul id="reviewList"></ul>
+          <button id="closeBtn" class="btn-primary wide">Cerrar envío</button>
+          <button id="reopen" class="wide" hidden>Reabrir envío</button>
+          <details><summary>Registro de cambios</summary><ol id="events"></ol></details>
+        </section>
+        <div id="section2">
+          <button id="analysisJump" aria-expanded="false">Análisis financiero detallado <span>＋</span></button>
+        </div>
+        <div id="detailArea" class="extended">
+          <section class="card">
+            <h2>Cómo leer tus cuentas</h2>
+            <p><b>Compras</b> suma lo que pagas por la mercancía para vender y lo que compras para ti. La <b>inversión total</b> añade los gastos hasta que te entregan el paquete. El saldo es el presupuesto menos esa inversión.</p>
+            <p><b>Ventas previstas</b> es lo que cobrarías si vendieras todo al precio indicado. La <b>ganancia comercial</b> descuenta el costo en Cuba de lo que vas a vender, la reserva y los gastos de venta.</p>
+            <p>En Inicio se restan todos los gastos juntos y tus compras al precio original. Aquí los gastos se reparten entre los artículos. Al descontar el consumo propio con su parte de los gastos se llega al mismo resultado.</p>
+            <p>Los importes pendientes quedan en blanco en el análisis. Inicio muestra una estimación con los gastos que ya conoces.</p>
+          </section>
           <section class="card">
             <h2>Productos del pedido</h2>
             <p class="card-sub">Desliza la tabla para editar. La oferta se aplica por lotes completos si ahorra dinero. Los importes son en USD salvo la venta que marques en CUP.</p>
@@ -426,7 +557,7 @@
       <p><strong>Recargo</strong> se calcula sobre el costo. <strong>Margen</strong> se calcula sobre el precio de venta. Por eso “sumar 30%” no produce un margen de 30%.</p>
       <div class="form-grid">
         <div><label for="simCost">Costo puesto en Cuba (USD)</label><input id="simCost" inputmode="decimal" type="text" min="0.01" step="0.01" value="10"></div>
-        <div><label for="simRate">Porcentaje</label><input id="simRate" inputmode="decimal" type="text" min="1" max="95" step="1" value="30"></div>
+        <div><label for="simRate">Porcentaje</label><input id="simRate" inputmode="decimal" type="text" min="0" step="1" value="30"></div>
       </div>
       <div class="compare" style="margin-top:12px">
         <div><h3>Recargo de <span class="rateLabel">30</span>%</h3><div class="big" id="markupPrice">$13.00</div><p>Ganancia: <strong id="markupProfit">$3.00</strong><br>Margen real: <strong id="markupMargin">23.08%</strong></p><div class="formula">precio = costo × (1 + recargo)</div></div>
@@ -535,7 +666,7 @@
         </div>
       <div class="actions">
         <button class="btn btn-primary" id="btnCopy" type="button">Copiar resumen</button>
-        <button class="btn btn-ghost" id="btnReset" type="button">Nuevo envío</button>
+        <button class="btn btn-ghost" id="goTop" type="button">Volver arriba</button>
       </div>
       <p class="copy-msg" id="copyMsg" role="status"></p>
       <div id="resumenBox">
@@ -545,11 +676,46 @@
 
       </main>
       <section class="card" id="history" hidden>
-        <div class="line"><h2>Mis envíos</h2><button id="new">＋ Nuevo envío</button></div>
-        <p class="hint">Cada envío se guarda en este navegador. Abre uno para continuar anotando.</p>
+        <h2 id="historyTitle">Mis envíos</h2>
+        <p class="card-sub" id="historyIntro"></p>
+        <label>Buscar por envío o artículo<input id="findShip" type="search" placeholder="Nombre, producto o fecha"></label>
         <div id="historyList"></div>
-        <details><summary>Pedidos del prototipo</summary>
-          <p class="hint">Cada botón crea una copia aparte en el historial.</p>
+      </section>
+      <dialog id="dialog" aria-labelledby="dialogTitle">
+        <h2 id="dialogTitle"></h2><div id="dialogText"></div>
+        <div class="actions"><button id="dismiss" type="button">Cancelar</button><button id="agree" class="btn-primary">Confirmar</button></div>
+      </dialog>
+      <section id="config" hidden>
+        <section class="card">
+          <h2>Configuración · 2.0</h2>
+          <p class="minor">Cada envío conserva su presupuesto, sus gastos y su tasa de cambio.</p>
+          <label>Paquete habitual<select id="prefPack"><option value="20">20 kg</option><option value="10">10 kg</option></select></label>
+          <div class="form-grid">
+            <label>Agencia 20 kg · USD<input id="pref20" type="text" inputmode="decimal" placeholder="Pendiente"></label>
+            <label>Agencia 10 kg · USD<input id="pref10" type="text" inputmode="decimal" placeholder="Pendiente"></label>
+          </div>
+          <p class="minor">Preferencias de este dispositivo para los próximos envíos.</p>
+        </section>
+        <section class="card">
+          <h2>Sincronización privada</h2>
+          <p id="cloudInfo" class="notice" role="status"></p>
+          <button id="syncNow" class="wide">Sincronizar ahora</button>
+          <p>Para ver los mismos envíos en otros dispositivos, guarda tu código privado. Quien lo tenga puede leer y modificar esos envíos.</p>
+          <button id="showCode" class="wide">Mostrar mi código</button>
+          <div id="codeBox" hidden><code id="codeOut" class="notice"></code><button id="copyCode">Copiar código</button></div>
+          <p class="minor">Guárdalo fuera del navegador. Si pierdes el código y los dispositivos vinculados, no podrás recuperar la copia cifrada.</p>
+          <label>Código del otro dispositivo<input id="linkCode" type="password" autocomplete="off" placeholder="Pega aquí el código privado"></label>
+          <button id="connect" class="wide">Vincular dispositivo</button><p id="pairInfo" class="minor" role="status"></p>
+        </section>
+        <section class="card">
+          <h2>Respaldo de todos los envíos</h2>
+          <p class="minor">El archivo JSON contiene tus datos en texto legible, sin la clave de sincronización. Guárdalo en un lugar privado. Al importar se conservan los envíos existentes.</p>
+          <button class="wide" id="backup">Descargar respaldo</button>
+          <label class="viewNote">Restaurar desde un respaldo<input type="file" id="importFile" accept=".json,application/json"></label>
+          <p id="importInfo" role="status"></p>
+        </section>
+        <details id="templates"><summary>Pedidos de ejemplo</summary>
+          <p class="hint">Cada botón crea un ejemplo independiente en Mis envíos.</p>
           <div class="tools"><button id="reset">Pedido inicial</button><button id="demo">Simulación ficticia</button><button id="example">Ejemplo V0.4</button></div>
         </details>
       </section>
@@ -571,7 +737,7 @@
       }
       const count=v=>Number.isInteger(num(v)) ? num(v) : null;
       const rowKeys=['name','type','q','u','n','p','w','sale','currency','note'];
-      const defaults={budget:'',pack:'20',freight20:'110',freight10:'',inMensajera:'',delivery:'0',commission:'0',sent:'',wu:'0',aduana:'0',inOtros:'0',metodo:'auto',tasa:'',reserva:'0',venta:'0',meta:'30',sold:'80',discount:'0',simCost:'10',simRate:'30',localExtra:'0',cookerQty:'0',cookerPrice:'',jellyQty:'0',jellyPrice:''};
+      const defaults={budget:'',expenseNote:'',deliveryMode:'pending',deliveryCurrency:'USD',pack:'20',freight20:'110',freight10:'',inMensajera:'',delivery:'',commission:'',sent:'',wu:'',aduana:'',inOtros:'',metodo:'auto',tasa:'',reserva:'0',venta:'0',meta:'30',sold:'80',discount:'0',simCost:'10',simRate:'30',localExtra:'0',cookerQty:'0',cookerPrice:'',jellyQty:'0',jellyPrice:''};
       const mk=(name,q='',u='',n='',p='',note='Pendiente de cotización')=>({name,q,u,n,p,w:'',sale:'',currency:'USD',type:'venta',note});const initial=()=>({demo:false,settings:{},rows:[
         mk('Alarma solar exterior',12,'','','','Cotizar · referencia Cuba $20–25 USD'),
         mk('Máquina para quitar piojos',6,7,3,18,'TodoModa · captura'),
@@ -601,10 +767,11 @@
 
       function shipment(title) {
         return {id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2), title, updated:Date.now(),
-          settings:{...defaults},rows:[],local:[],demo:false,draft:null};
+          settings:{...defaults},rows:[],local:[],demo:false,draft:null,
+          date:localDate(),status:'prep',audit:[],rev:0,dirty:true};
       }
       function example(s,mode) {
-        s.demo=true;
+        s.demo=true;Object.assign(s.settings,{commission:'0',wu:'0',aduana:'0',inOtros:'0',deliveryMode:'free'});
         if(mode==='v04'){
           load04(s, ['60','40','40','0','80','0','1','38','','0.93','10','30',...baseProducts.flatMap(x=>x.slice(1,4))]);
         } else {
@@ -623,35 +790,93 @@
           else s.local.push({name,q:qty,u:price,sale,currency,note});
         });
       }
-      // Copiar datos antiguos solo al iniciar un historial nuevo. Las claves anteriores nunca se escriben.
+      function localDate(when=Date.now()){
+        const d=new Date(when);
+        return new Date(d.getTime()-60000*d.getTimezoneOffset()).toISOString().slice(0,10);
+      }
+      const states={prep:'En preparación',transit:'En tránsito',received:'Recibido · Pendiente de cierre',closed:'Cerrado'};
+      function deliveryCost(a){
+        if(a.deliveryMode==='free')return 0;
+        const v=num(a.delivery),rate=num(a.tasa);
+        if(a.deliveryMode!=='paid'||!(v>0))return null;
+        return a.deliveryCurrency==='CUP'?(rate>0?v/rate:null):v;
+      }
+      function deliveryText(a){
+        if(a.deliveryMode==='free')return 'Sin costo confirmado';
+        if(a.deliveryMode!=='paid')return 'Pendiente de confirmar';
+        if(!(num(a.delivery)>0))return 'Indica un importe mayor que cero o selecciona Sin costo.';
+        if(deliveryCost(a)===null)return 'Falta la tasa de cambio del envío.';
+        return (a.deliveryCurrency==='CUP'?num(a.delivery)+' CUP ÷ '+num(a.tasa)+' = ':'')+money(deliveryCost(a));
+      }
+      const validID=v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{6,90}$/.test(v);
+      function normalize(source,legacy=false){
+        if(!source||typeof source.title!=='string'||!Array.isArray(source.rows)||!source.settings)throw Error('Formato');
+        const raw=source.settings;
+        const s=shipment(source.title);
+        if(validID(source.id))s.id=source.id;
+        if(Number.isSafeInteger(source.updated))s.updated=source.updated;
+        if(!legacy&&!Object.hasOwn(states,source.status))throw Error('Estado');
+        s.status=legacy?'prep':source.status;
+        s.date=/^\d{4}-\d\d-\d\d$/.test(source.date)?source.date:localDate(s.updated);
+        s.demo=!!source.demo;
+        s.audit=(source.audit||[]).map(e=>({label:String(e.label),at:Number(e.at)}));
+        for(const k in defaults)if(raw[k]!=null)s.settings[k]=String(raw[k]);
+        if(!['10','20'].includes(s.settings.pack))throw Error('Paquete');
+        if(legacy){
+          s.settings.deliveryMode=num(raw.delivery)>0?'paid':'pending';
+          if(num(raw.delivery)===0)s.settings.delivery='';
+          s.audit.push({at:Date.now(),label:'Recuperado de la versión anterior. Revisa la fecha, el presupuesto y los gastos.'});
+        }
+        if(!['free','paid','pending'].includes(s.settings.deliveryMode)||!['CUP','USD'].includes(s.settings.deliveryCurrency))throw Error('Entrega');
+        const row=r=>{
+          if(!r||typeof r.name!=='string')throw Error('Artículo');
+          const out=mk('', '', '', '', '', '');
+          for(const k of rowKeys)if(r[k]!=null)out[k]=String(r[k]);
+          if(!['venta','personal'].includes(out.type)||!['CUP','USD'].includes(out.currency))throw Error('Destino');
+          return out;
+        };
+        s.rows=source.rows.map(row);
+        s.local=(source.local||[]).map(row);
+        if(source.draft){
+          const {index,r}=source.draft;
+          if(!Number.isInteger(index)||index< -1||index>=s.rows.length)throw Error('Borrador');
+          s.draft={index,r:row(r)};
+        }
+        if(!legacy){
+          if(source.closedAt&&!Number.isFinite(new Date(Number(source.closedAt)).getTime()))throw Error('Fecha de cierre');
+          s.rev=Number.isSafeInteger(source.rev)&&source.rev>=0?source.rev:0;
+          s.dirty=source.dirty!==false;
+          if(source.closedAt)s.closedAt=Number(source.closedAt);
+        }
+        return s;
+      }
       function restore(get){
-        const raw=get(storageKey);
-        if(raw){
-          const db=JSON.parse(raw);
-          if(!db.entries?.find(e=>e.id===db.active)) throw Error('Formato desconocido');
-          const first=db.entries.find(x=>!x.demo);
-          for(const s of db.entries) {
-            if(s.settings.budget===undefined)s.settings.budget=s===first?'500':'';
+        const raw=get(storageKey),old=raw?null:get('encargos.panama.historial.v1');
+        const data=JSON.parse(raw||old||'{"entries":[]}');
+        const entries=data.entries.map(s=>normalize(s,!raw));
+        if(new Set(entries.map(s=>s.id)).size!==entries.length)throw Error('Duplicado');
+        if(!raw&&!old){
+          const previous=JSON.parse(get('envios-panama-prototipo-v01')||'null');
+          if(previous?.settings&&Array.isArray(previous.rows)){
+            const {mano,flete,otros,...settings}=previous.settings;
+            entries.push(normalize({title:'Pedido recuperado · V0.1',settings:{...settings,inMensajera:mano,freight20:flete,inOtros:otros},rows:previous.rows,demo:previous.demo},true));
           }
-          return db;
+          const v4=JSON.parse(get('envios-panama-prototipo-v04')||'null');
+          if(Array.isArray(v4)&&v4.length===12+3*baseProducts.length){
+            const s=shipment('Pedido recuperado · V0.4');load04(s,v4);entries.push(s);
+          }
+          // Un alta nueva siempre comienza sin presupuesto predefinido.
         }
-        const entries=[];
-        const previous=JSON.parse(get('envios-panama-prototipo-v01')||'null');
-        if(previous?.settings && Array.isArray(previous.rows)){
-          const {mano,flete,otros,...settings}=previous.settings;
-          const old=shipment('Pedido recuperado · V0.1');
-          Object.assign(old.settings,settings,{inMensajera:mano,freight20:flete,inOtros:otros});
-          old.rows=previous.rows;old.demo=!!previous.demo;entries.push(old);
+        if(old&&entries.length===1){
+          const s=entries[0],a=s.settings;
+          if(!s.demo&&!s.rows.length&&!s.local.length&&!s.draft&&s.title==='Envío 1'&&
+            Object.entries({...defaults,budget:'500',commission:'0',wu:'0',aduana:'0',inOtros:'0'}).every(([k,v])=>a[k]===v))entries.pop();
         }
-        const v4=JSON.parse(get('envios-panama-prototipo-v04')||'null');
-        if(Array.isArray(v4)&&v4.length===12+3*baseProducts.length){
-          const old=shipment('Pedido recuperado · V0.4');
-          load04(old,v4);entries.push(old);
-        }
-        if(!entries.length) entries.push(shipment('Envío 1'));
-        const first=entries.find(s=>!s.demo);
-        if(first)first.settings.budget='500';
-        return {entries,active:entries[0].id};
+        if(raw&&data.code&&!/^[a-f0-9]{32}$/.test(data.code))throw Error('Código');
+        const prefs={pack:defaults.pack,freight20:defaults.freight20,freight10:defaults.freight10};
+        for(const k in prefs)if(data.prefs?.[k]!=null)prefs[k]=String(data.prefs[k]);
+        return {entries,active:entries.find(s=>s.id===data.active)?.id||entries[0]?.id||null,
+          code:data.code||'',prefs,version:2,review:!!(data.review||(!raw&&entries.length))};
       }
       function purchase(r) {
         const q=count(r.q),u=num(r.u),n=count(r.n),p=num(r.p);
@@ -667,7 +892,7 @@
         const a=s.settings, f=k=>num(a[k]);
         const freight=f('freight'+a.pack), helper=f('inMensajera'), commission=f('commission'),sent=f('sent');
         const transfer=commission===0?0:commission!==null&&commission<=100&&sent>0?Math.round(sent*commission+1e-8)/100:null;
-        const charges={agencia:freight,gestora:helper,'entrega en Cuba':f('delivery'),'comisión o dinero enviado':transfer,
+        const charges={agencia:freight,gestora:helper,'entrega en Ciego':deliveryCost(a),'comisión o dinero enviado':transfer,
           'comisión fija':f('wu'),aduana:f('aduana'),'otros gastos':f('inOtros')};
         const missing=Object.keys(charges).filter(k=>charges[k]===null);
         const fees=missing.length?null:sum(Object.values(charges));
@@ -722,14 +947,14 @@
         if(needRate)issues.push('Indica los CUP por USD.');
         if(needPrice)issues.push('Faltan precios de venta.');
         if(active.length&&!business.length)issues.push('Solo hay artículos personales.');
-        return {products,active,business,known,complete,fees,charges,freight,helper,transfer,kg,byWeight,total,commercial,personal,sales,profit,margin,issues,rate,goal,selling,reserve};
+        return {products,active,business,known,complete,overweight,fees,charges,freight,helper,transfer,kg,byWeight,total,commercial,personal,sales,profit,margin,issues,rate,goal,selling,reserve};
       }
       // El saldo incluye el paquete desde el inicio, aunque aún no haya artículos.
       // Conserva los datos pendientes en el cálculo completo y en el historial.
       function overview(s,rows=s.rows){
         const a=s.settings, c=calculate(s,rows);
         const budget=num(a.budget), fees=sum(Object.values(c.charges).filter(Number.isFinite));
-        const spend=c.known+fees;
+        const spend=Math.round((c.known+fees+1e-9)*100)/100;
         const balance=budget===null?null:Math.round((budget-spend)*100)/100;
         const missing=Object.keys(c.charges).filter(k=>c.charges[k]===null);
         const partial=missing.length>0||!c.complete||c.overweight;
@@ -738,6 +963,7 @@
           const settings={...a};
           const keys=['freight'+a.pack,'inMensajera','delivery','commission','wu','aduana','inOtros'];
           Object.values(c.charges).forEach((v,i)=>{if(v===null)settings[keys[i]]='0'});
+          if(missing.includes('entrega en Ciego'))settings.deliveryMode='free';
           estimate=calculate({...s,settings},rows);
         }
         const priced=estimate.business.filter(x=>x.price!==null&&x.q>0);
@@ -748,14 +974,14 @@
         const own=hasOwn?estimate.personal:0;
         // Solo se resta al beneficio comercial, nunca de nuevo al presupuesto.
         const net=own===null||incomplete||!estimate.business.length||profit===null?null:
-          Math.round((profit-own)*100)/100;
+          Math.sign(profit-own)*Math.round((Math.abs(profit-own)+1e-9)*100)/100;
         const over=balance!==null&&balance<0;
         const label=over?'Te faltan':partial?'Saldo provisional':'Te queda';
         const resultLabel=incomplete&&priced.length?'Ganancia parcial':missing.length?'Ganancia provisional':'Ganancia prevista';
         return {c,hasOwn,own,net,budget,fees,spend,balance,partial,missing,estimate,priced,incomplete,sales,profit,over,label,resultLabel};
       }
       function coverageText(o){
-        if(!o.c.business.length)return 'Añade artículos para venta para cubrir tu consumo.';
+        if(!o.c.business.length)return 'Añade mercancía de venta para cubrir tu consumo.';
         if(o.net===null)return 'Completa los costos y precios para comprobar si se cubre.';
         const prefix=o.missing.length?'Con los gastos conocidos, ':'';
         const note=o.net<0?'faltan '+money(-o.net)+' para recuperar toda la inversión.':
@@ -775,72 +1001,411 @@
         const value=mode==='markup'?x.min*(1+c.goal/100):x.target;
         return value===null?null:ceilCent(value*factor);
       }
-      const storageKey='encargos.panama.historial.v1';
-      let db,current,blocked=false;
-      function warn(message){$('warning').hidden=false;$('warning').textContent=message}
-      try{db=restore(k=>localStorage.getItem(k))}catch{
-        db=restore(()=>null);blocked=true;
-        warn('No se pudo leer el historial. Los datos previos quedan intactos. Esta sesión es temporal.');
+      const sandbox=new URLSearchParams(window.location?.search||'').get('prueba');
+      const testing=['1','2'].includes(sandbox);
+      const storageKey=testing?'encargos.panama.prueba.'+sandbox:'encargos.panama.historial.v2';
+      const text=(id,t)=>$(id).textContent=t;
+      const price=(v,currency)=>!Number.isFinite(v)?'—':currency==='CUP'?v.toFixed(2)+' CUP':money(v);
+      const tone=v=>v===null?'':v< -1e-8?'neg':v>1e-8?'pos':'neutral';
+      let db,current=null,blocked=false,view='home',timer,busy=false,lastSaved=null;
+      function warn(message){$('warning').hidden=false;text('warning',message)}
+      function notice(message){$('notice').hidden=!message;text('notice',message)}
+      function conflictTab(){
+        blocked=true;clearTimeout(timer);
+        warn('Otra pestaña cambió los envíos. Recarga esta página para continuar. Puedes descargar una copia desde Ajustes.');
+        text('saveNote','Sin guardar en esta pestaña');text('syncStatus','Recarga para continuar');
+        document.querySelectorAll('#shipment input,#shipment select,#shipment button,#newForm button,#config button:not(#backup),#config input,#new').forEach(el=>el.disabled=true);
       }
-      function save(touch=true){
-        if(touch)current.updated=Date.now();
-        if(blocked)return;
+      function persist(){
+        if(blocked)return false;
         try{
-          localStorage.setItem(storageKey,JSON.stringify(db));
-          $('saveNote').textContent='Guardado en este navegador · '+new Date(current.updated).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
-          $('warning').hidden=true;
+          if(localStorage.getItem(storageKey)!==lastSaved){conflictTab();return false}
+          const raw=JSON.stringify(db);localStorage.setItem(storageKey,raw);lastSaved=raw;
+          text('saveNote','Guardado en este dispositivo · '+new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}));
+          $('warning').hidden=true;return true;
         }catch{
-          $('saveNote').textContent='';
-          warn('No se guardaron los últimos cambios. Exporta el CSV antes de cerrar.');
+          warn('No se pudieron guardar los cambios. Descarga un respaldo en Ajustes antes de salir.');
+          text('saveNote','Cambios sin guardar');text('syncStatus','Error al guardar');return false;
         }
       }
       window.addEventListener('storage',e=>{
-        if(e.key===storageKey){
-          blocked=true;
-          $('saveNote').textContent='';
-          warn('Otra pestaña cambió el historial. Recarga para continuar. Los nuevos cambios en esta pestaña son temporales.');
-        }
+        if((e.key===storageKey||e.key===null)&&e.newValue!==lastSaved)conflictTab();
       });
-      const text=(id,t)=>$(id).textContent=t;
-      const price=(v,currency)=>!Number.isFinite(v)?'—':currency==='CUP'?v.toFixed(2)+' CUP':money(v);
-      const tone=v=>v===null?'':v< -1e-8?'neg':'pos';
-      function setView(view){
-        document.body.classList.toggle('analysis',view==='analysis');
-        $('shipment').hidden=view==='history'; $('history').hidden=view!=='history';
-        document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
-        showRate();if(view==='history')showHistory();
-        window.scrollTo(0,0);
+      function save(touch=true){
+        if(touch&&current){current.updated=Date.now();current.dirty=true}
+        if(!persist())return false;
+        if(db.entries.some(s=>s.dirty))schedule();return true;
       }
+      function eventLog(s,label){s.audit.push({at:Date.now(),label})}
+      function review(s,o=overview(s)){
+        const issues=[];
+        if(s.status!=='received')issues.push('Marca el envío como recibido cuando lo tengas.');
+        if(s.draft)issues.push('Guarda o cancela el artículo en edición.');
+        if(!(o.budget>0))issues.push('Indica el presupuesto inicial.');
+        if(!o.c.active.length)issues.push('Anota al menos un artículo.');
+        if(o.c.active.some(x=>!x.r.name.trim()))issues.push('Hay artículos sin nombre.');
+        if(o.missing.length)issues.push('Confirma '+o.missing.join(', ')+'.');
+        if(!o.c.complete)issues.push('Revisa cantidades, ofertas y costos de compra.');
+        if(o.c.overweight)issues.push('El paquete supera el peso elegido.');
+        if(o.c.total!==null&&o.c.commercial===null)issues.push('Revisa los pesos y el reparto de gastos en Análisis.');
+        return issues;
+      }
+      function ask(title,message,action,fn,check=''){
+        const dlg=$('dialog');
+        if(dlg.open||blocked)return;
+        text('dialogTitle',title);text('dialogText',message);text('agree',action);
+        const related=current,stamp=current?.updated;
+        const accept=$('agree');accept.disabled=!!check;
+        if(check){
+          const label=document.createElement('label'),box=document.createElement('input');
+          box.type='checkbox';label.className='check';label.append(box,document.createTextNode(check));$('dialogText').append(label);
+          box.onchange=()=>accept.disabled=!box.checked;
+        }
+        $('dismiss').onclick=()=>dlg.close();
+        accept.onclick=()=>{
+          dlg.close();
+          if(blocked||current!==related||current?.updated!==stamp)return notice('El envío cambió. Revísalo y vuelve a confirmar.');
+          fn();
+        };
+        dlg.showModal();
+      }
+      const extras=a=>[['freight'+a.pack,'agencia'],['inMensajera','gestora'],['commission','comisión porcentual'],['wu','comisión fija'],['aduana','aduana'],['inOtros','otros gastos']].filter(([k])=>String(a[k]).trim()==='');
+      $('zeroOthers').onclick=()=>{
+        const a=current.settings,fields=extras(a);
+        if(!fields.length||current.status==='closed')return;
+        ask('¿Confirmas que no te cobran?','Se anotarán $0.00 en '+fields.map(x=>x[1]).join(', ')+'. El transporte en Ciego se confirma por separado.','Confirmar sin costo',()=>{
+          for(const [k] of fields)a[k]='0';
+          eventLog(current,'Sin costo confirmado para '+fields.map(x=>x[1]).join(', '));
+          loadSettings();changed();
+        });
+      };
+      $('dateEdit').onchange=()=>{
+        if(!$('dateEdit').value||current.status==='closed'){$('dateEdit').value=current.date;return}
+        current.date=$('dateEdit').value;changed();
+      };
+      $('status').onchange=()=>{
+        if(!current||current.status==='closed'||blocked)return;
+        current.status=$('status').value; eventLog(current,states[current.status]);changed();
+      };
+      $('closeBtn').onclick=()=>{
+        const s=current,o=overview(s);
+        if(review(s,o).length||blocked)return;
+        ask('Cerrar «'+s.title+'»','Inversión total de '+money(o.spend)+'. Entrega en Ciego · '+deliveryText(s.settings)+'. '+(o.over?'Superaste el presupuesto en '+money(-o.balance)+'. ':'')+'Quedará guardado en el historial. Las ganancias siguen siendo estimaciones.', 'Cerrar envío',()=>{
+          if(review(s).length)return;
+          s.status='closed';s.closedAt=Date.now();
+          eventLog(s,'Cierre · Inversión '+money(o.spend)+' · Entrega '+deliveryText(s.settings)+' · Resultado previsto '+money(o.net));
+          changed();window.scrollTo(0,0);
+        },'Recibí el paquete y confirmé todos los gastos finales.');
+      };
+      $('reopen').onclick=()=>{
+        if(current.status!=='closed')return;
+        ask('Reabrir envío','Volverá a Mis envíos como recibido y pendiente de cierre. El cierre anterior quedará en el registro de cambios.','Reabrir',()=>{
+          current.status='received';delete current.closedAt;eventLog(current,'Reapertura para corregir costos');changed();window.scrollTo(0,0);
+        });
+      };
+      function lockView(){
+        const closed=current.status==='closed';
+        $('shipment').classList.toggle('closed',closed);
+        const readButtons=['reopen','analysisJump','goTop','btnCopy','export','showCosts','resumenText'];
+        $('shipment').querySelectorAll('input,select,button').forEach(el=>el.disabled=blocked||closed&&!readButtons.includes(el.id));
+        const issues=closed?[]:review(current);
+        $('closeBtn').disabled=blocked||closed||issues.length>0;
+        $('closeBtn').hidden=$('stageWrap').hidden=closed;
+        $('reopen').hidden=!closed;
+        $('status').value=closed?'received':current.status;
+        text('closeNote',closed?'Costos cerrados · '+dateLabel(localDate(current.closedAt||current.updated))+'. Para corregirlos, reabre el envío.':issues.length?'Antes del cierre':'Listo para cerrar cuando confirmes los gastos finales.');
+        $('reviewList').innerHTML=issues.map(v=>'<li>'+esc(v)+'</li>').join('');
+        $('events').innerHTML=current.audit.slice().reverse().map(e=>'<li>'+new Date(e.at).toLocaleString('es')+' · '+esc(e.label)+'</li>').join('');
+        $('zeroOthers').hidden=!extras(current.settings).length;
+      }
+
+      // Solo sale del navegador el contenido cifrado. La clave de lectura nunca se envía.
+      const endpoint='https://envios-panama-sync.movidademiranda.workers.dev/v2';
+      const hex=bytes=>Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');
+      const encode=v=>new TextEncoder().encode(v);
+      const digest=v=>crypto.subtle.digest('SHA-256',encode(v));
+      function randomCode(){return hex(crypto.getRandomValues(new Uint8Array(16)))}
+      async function vault(code){
+        if(!/^[a-f0-9]{32}$/.test(code))throw Error('Código inválido');
+        const token=hex(await digest('auth:'+code));
+        const key=await crypto.subtle.importKey('raw',await digest('enc:'+code),'AES-GCM',false,['encrypt','decrypt']);
+        return {token,key};
+      }
+      async function seal(key,s){
+        const iv=crypto.getRandomValues(new Uint8Array(12)),data=encode(JSON.stringify(s));
+        const result=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:encode(s.id+'-'+(s.rev+1))},key,data);
+        const bytes=new Uint8Array(result.byteLength+12);bytes.set(iv);bytes.set(new Uint8Array(result),12);
+        let bin='';for(let i=0;i<bytes.length;i+=16384)bin+=String.fromCharCode(...bytes.subarray(i,i+16384));
+        return btoa(bin);
+      }
+      async function unseal(key,{id,rev,box}){
+        const bytes=Uint8Array.from(atob(box),c=>c.charCodeAt(0));
+        const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:encode(id+'-'+rev)},key,bytes.slice(12));
+        const s=normalize(JSON.parse(new TextDecoder().decode(clear)));
+        if(s.id!==id||s.rev+1!==rev)throw Error('Revisión inválida');
+        s.rev=rev;s.dirty=false;return s;
+      }
+      async function requestCloud(v,body){
+        const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),15000);
+        try{
+          const r=await fetch(endpoint,{method:body?'POST':'GET',signal:abort.signal,headers:{Authorization:'Bearer '+v.token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store',credentials:'omit'});
+          if(!r.ok)throw Error(String(r.status));
+          return await r.json();
+        }finally{clearTimeout(timeout)}
+      }
+      async function pull(v){
+        const data=await requestCloud(v);
+        return Promise.all(data.rows.map(r=>unseal(v.key,r)));
+      }
+      function syncMessage(brief,more){
+        text('syncStatus',brief);text('cloudInfo',more||brief);
+      }
+      function schedule(delay=1300){
+        clearTimeout(timer);if(blocked)return;
+        if(!navigator.onLine){syncMessage('Sin conexión · Guardado aquí','Se enviarán los cambios al recuperar la conexión.');return}
+        syncMessage('Guardado aquí · Por sincronizar');
+        timer=setTimeout(()=>sync(),delay);
+      }
+      function fork(s,reason){
+        s.id=shipment('').id;s.title+=' · '+reason;s.rev=0;s.dirty=true;
+        eventLog(s,reason);
+      }
+      function combine(list){
+        let refresh=false,conflict=false;
+        for(const remote of list){
+          const i=db.entries.findIndex(s=>s.id===remote.id);
+          if(i<0){db.entries.push(remote);continue}
+          const s=db.entries[i];
+          if(remote.rev<=s.rev)continue;
+          if(s.dirty){
+            fork(s,'Copia local por cambios simultáneos');conflict=true;
+            if(s===current)db.active=s.id;
+            db.entries.push(remote);
+          }else{
+            db.entries[i]=remote;
+            if(s===current){current=remote;refresh=true}
+          }
+        }
+        if(conflict)notice('Hubo cambios simultáneos. Se guardaron ambas versiones por separado. Revisa la copia local.');
+        if(refresh||conflict){loadSettings();drawRows();drawLocal();loadDraft();render()}
+        if(view==='history'||view==='active')showHistory();
+      }
+      async function sync(){
+        clearTimeout(timer);
+        if(blocked||busy)return;
+        if(!navigator.onLine){syncMessage('Sin conexión · Guardado aquí');return}
+        if(!db.code||!crypto.subtle){syncMessage('Solo en este dispositivo');return}
+        if(!db.entries.length){syncMessage('Listo para tu primer envío','Crea y sincroniza tu primer envío antes de usar el código en otro dispositivo.');return}
+        if($('dialog').open){schedule(3000);return}
+        busy=true;$('syncNow').disabled=$('connect').disabled=true;
+        syncMessage('Sincronizando…');
+        try{
+          const v=await vault(db.code),remote=await pull(v);
+          if(blocked||$('dialog').open){schedule(3000);return}
+          combine(remote);
+          if(JSON.stringify(db)!==lastSaved&&!persist())return;
+          const revisions=new Map(remote.map(s=>[s.id,s.rev]));
+          const pending=db.entries.filter(s=>s.dirty);
+          for(const s of pending){
+            if(blocked)return;
+            if(s.rev>0&&revisions.get(s.id)!==s.rev)throw Error('Revisión ausente');
+            const raw=JSON.stringify(s),snap=JSON.parse(raw);
+            const box=await seal(v.key,snap);
+            if(blocked)return;
+            const res=await requestCloud(v,{id:snap.id,rev:snap.rev,box});
+            if(res.rev!==snap.rev+1)throw Error('Versión');
+            s.dirty=raw!==JSON.stringify(s);s.rev=res.rev;
+            if(!persist())return;
+          }
+          if(pending.length){
+            const check=await pull(v);
+            if(pending.some(s=>!check.some(r=>r.id===s.id&&r.rev>=s.rev)))throw Error('Confirmación');
+          }
+          if(db.entries.some(s=>s.dirty))schedule();
+          else if(!blocked)syncMessage('Sincronizado · '+new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}),'Copia cifrada verificada · '+db.entries.length+' envío(s) · '+new Date().toLocaleString('es'));
+        }catch(e){
+          if(e.message==='409')schedule(2000);
+          else if(!blocked)syncMessage('Sin sincronizar · Guardado aquí',e.message==='413'?'El envío es demasiado grande. Descarga un respaldo.':'No se pudo verificar la copia en la nube. Reintenta cuando tengas conexión.');
+        }finally{busy=false;$('syncNow').disabled=$('connect').disabled=blocked}
+      }
+      $('syncNow').onclick=sync;
+      window.addEventListener('online',sync);
+      window.addEventListener('offline',()=>syncMessage('Sin conexión · Guardado aquí'));
+      document.addEventListener('visibilitychange',()=>{hideCode();if(!document.hidden&&db)sync()});
+      setInterval(()=>{if(!document.hidden&&db&&!busy&&db.entries.length&&navigator.onLine)sync()},90000);
+      function hideCode(){$('codeBox').hidden=true;text('codeOut','');text('showCode','Mostrar mi código')}
+      $('showCode').onclick=()=>{
+        if(!$('codeBox').hidden)return hideCode();
+        if(!db.code||blocked)return;
+        text('pairInfo','');text('codeOut',db.code.match(/.{4}/g).join('-'));$('codeBox').hidden=false;text('showCode','Ocultar mi código');
+      };
+      $('copyCode').onclick=async()=>{
+        try{await navigator.clipboard.writeText(db.code);text('pairInfo','Código copiado. Pégalo en el otro dispositivo.')}
+        catch{text('pairInfo','Selecciona el código y cópialo manualmente.')}
+      };
+      $('connect').onclick=async()=>{
+        if(blocked||busy)return;
+        const code=$('linkCode').value.toLowerCase().replace(/[\s-]/g,'');
+        if(code===db.code&&code)return text('pairInfo','Este dispositivo ya está vinculado.');
+        if(!/^[a-f0-9]{32}$/.test(code))return text('pairInfo','Revisa los 32 caracteres del código.');
+        busy=true;$('connect').disabled=true;hideCode();text('pairInfo','Verificando…');
+        try{
+          const incoming=await pull(await vault(code));
+          if(!incoming.length)return text('pairInfo','Código sin envíos. Comprueba el código y sincroniza primero el otro dispositivo.');
+          text('pairInfo','Se encontraron '+incoming.length+' envíos.');
+          ask('Vincular dispositivo','Se descargarán '+incoming.length+' envíos. '+(db.entries.length?'Los envíos de aquí también se copiarán a esa cuenta. Guarda antes tu código actual para poder volver.':''),'Vincular',()=>{
+            if(blocked)return;
+            const previous=JSON.stringify(db);
+            for(const s of db.entries){
+              if(incoming.some(r=>r.id===s.id))fork(s,'Copia anterior al vínculo');
+              else{s.rev=0;s.dirty=true}
+            }
+            db.entries.push(...incoming);db.code=code;db.active=incoming[0].id;
+            if(!persist()){db=JSON.parse(previous);current=db.entries.find(s=>s.id===db.active);return}
+            $('linkCode').value='';text('pairInfo','Vinculación completada.');openShipment(incoming[0]);sync();
+          });
+        }catch{text('pairInfo','No se pudo verificar el código. Comprueba la conexión y vuelve a intentarlo.')}
+        finally{busy=false;$('connect').disabled=blocked}
+      };
+      $('backup').onclick=()=>{
+        const link=document.createElement('a');
+        link.href=URL.createObjectURL(new Blob([JSON.stringify({version:2,entries:db.entries})],{type:'application/json'}));
+        link.download='envios-panama-'+localDate()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+      };
+      $('importFile').onchange=async e=>{
+        const file=e.target.files[0];if(!file||blocked)return;
+        try{
+          const data=JSON.parse(await file.text());
+          if(data.version!==2||!data.entries?.length)throw Error();
+          const list=data.entries.map(v=>normalize(v));
+          ask('Restaurar respaldo','Se añadirán '+list.length+' envíos como copias. Conservarás los actuales.','Restaurar',()=>{
+            for(const s of list)fork(s,'Restaurado');
+            db.entries.push(...list);openShipment(list[0]);
+          });
+        }catch{text('importInfo','Archivo inválido. Selecciona un respaldo JSON de Envíos Panamá 2.0.')}
+        e.target.value='';
+      };
+      const dateLabel=iso=>new Date(iso+'T12:00:00').toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'});
+      function setView(next,scroll=true){
+        view=next;hideCode();
+        const list=['history','active'].includes(view),analysis=view==='analysis';
+        const start=view==='new'||(!current&&view==='home');
+        document.body.classList.toggle('analysis',analysis);
+        $('start').hidden=!start;$('cancelNew').hidden=!current;
+        $('shipment').hidden=!current||!['home','analysis'].includes(view);
+        $('history').hidden=!list;$('config').hidden=view!=='config';
+        document.querySelectorAll('nav button').forEach(b=>{
+          b.setAttribute('aria-pressed',String(b.dataset.view===(start?'home':view)));
+          b.disabled=b.dataset.view==='analysis'&&!current;
+        });
+        if(current)showRate();
+        $('analysisJump').setAttribute('aria-expanded',String(analysis));
+        $('analysisJump').querySelector('span').textContent=analysis?'−':'＋';
+        if(list){$('findShip').value='';showHistory()}
+        if(scroll)window.scrollTo(0,0);
+        if(analysis)$('section2').scrollIntoView();
+      }
+      const fold=v=>v.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
       function showHistory(){
-        $('historyList').innerHTML=[...db.entries].sort((a,b)=>b.updated-a.updated).map(s=>{
+        const closed=view==='history',query=fold($('findShip').value.trim());
+        text('historyTitle',closed?'Historial de envíos':'Mis envíos abiertos');
+        text('historyIntro',closed?'Consulta los costos al cierre y lo que compraste en cada envío.':'Puedes tener varios envíos abiertos a la vez. Cada uno conserva sus propias cuentas.');
+        const list=db.entries.filter(s=>closed===(s.status==='closed')&&fold([s.date,s.title,...s.rows.map(r=>r.name)].join(' ')).includes(query))
+          .sort((a,b)=>(b.closedAt||b.updated)-(a.closedAt||a.updated));
+        $('historyList').innerHTML=list.map(s=>{
           const o=overview(s);
-          return '<div class="item"><div class="line"><strong>'+esc(s.title)+'</strong><button data-open="'+esc(s.id)+'">Reabrir</button></div>'+
-            '<small>'+new Date(s.updated).toLocaleString('es')+(s===current?' · Actual':'')+(s.demo?' · Ejemplo':'')+(s.draft?' · Con borrador':'')+'</small>'+
-            '<p>'+o.c.active.length+' artículos · '+(o.partial?'Inversión conocida ':'Inversión ')+money(o.spend)+' · '+o.resultLabel+' '+money(o.profit)+'</p>'+
-            (o.hasOwn?'<p>Consumo propio '+money(o.own)+' · '+coverageText(o)+'</p>':'')+
-            (o.budget!==null?'<p>Presupuesto '+money(o.budget)+' · '+o.label+' <b class="'+(o.over?'neg':'')+'">'+money(Math.abs(o.balance))+'</b></p>':'')+'</div>';
-        }).join('');
+          return '<article><div class="line"><span class="flag" data-state="'+s.status+'">'+states[s.status]+'</span><small>'+dateLabel(s.date)+'</small></div>'+
+            '<h3>'+esc(s.title)+(s.demo?' · Ejemplo':'')+(s.draft?' · Borrador':'')+'</h3>'+
+            '<p class="minor">'+(closed?'Cierre del '+dateLabel(localDate(s.closedAt||s.updated))+' · ':'')+o.c.active.length+' producto(s) · '+esc(o.c.active.map(x=>x.r.name+' × '+(x.q??'—')).join(', '))+'</p>'+
+            '<div class="ledger">'+line('Presupuesto',money(o.budget))+line(o.partial?'Inversión conocida':'Inversión total',money(o.spend))+line(o.label,o.balance===null?'—':money(Math.abs(o.balance)),o.over?'neg':'')+
+            line(o.hasOwn?'Tras consumo propio':'Ganancia prevista',o.net===null?'Pendiente':money(o.net),tone(o.net))+'</div>'+
+            '<button class="wide" data-open="'+s.id+'">'+(closed?'Ver detalle':'Continuar envío')+'</button></article>';
+        }).join('')||'<p class="notice">'+(query?'Sin coincidencias.':closed?'Cuando cierres un envío aparecerá aquí.':'Aún no tienes envíos abiertos. Pulsa Nuevo envío para empezar.')+'</p>';
       }
-      function openShipment(s){
+      function loadSettings(){
+        for(const k in defaults)if($(k))$(k).value=current.settings[k];
+        $('inEnvio').value=current.settings['freight'+current.settings.pack];
+      }
+      function openShipment(s,write=true){
+        if(!s)return;
         current=s;db.active=s.id;
-        for(const k in defaults)if($(k))$(k).value=s.settings[k];
-        $('inEnvio').value=s.settings['freight'+s.settings.pack];
-        drawRows();drawLocal();loadDraft();render();setView('home');save(false);
+        loadSettings();drawRows();drawLocal();loadDraft();render();setView('home');
+        if(write)save(false);
       }
       function create(mode){
-        const s=shipment('Envío '+(db.entries.length+1));
-        if(mode){s.title={initial:'Pedido inicial',demo:'Simulación ficticia',v04:'Ejemplo V0.4'}[mode]+' · '+(db.entries.length+1);example(s,mode)}
-        db.entries.push(s);openShipment(s);
+        const s=shipment($('newName').value.trim()||'Envío '+(db.entries.length+1));
+        Object.assign(s.settings,db.prefs);
+        if(mode){
+          s.title={initial:'Pedido inicial',demo:'Simulación ficticia',v04:'Ejemplo V0.4'}[mode]+' · '+(db.entries.length+1);example(s,mode);
+        }else{
+          s.settings.budget=$('newAmount').value.trim();s.date=$('newDate').value;
+        }
+        eventLog(s,'Creación del envío');db.entries.push(s);notice('');openShipment(s);
         if(mode)setView('analysis');
       }
-      document.querySelector('nav').onclick=e=>{if(e.target.dataset.view)setView(e.target.dataset.view)};
+      $('newForm').onsubmit=e=>{
+        e.preventDefault();
+        if(blocked)return;
+        if(!(num($('newAmount').value)>0))return text('newError','Escribe un presupuesto mayor que cero en USD.');
+        if(!$('newDate').value)return text('newError','Indica la fecha del envío.');
+        create();
+      };
+      function start(){
+        $('newForm').reset();$('newDate').value=localDate();text('newError','');setView('new');
+      }
+      $('cancelNew').onclick=()=>setView('home');
+      $('new').onclick=start;
+      $('pairShortcut').onclick=()=>{setView('config');$('linkCode').scrollIntoView({block:'center'})};
+      $('analysisJump').onclick=()=>setView(view==='analysis'?'home':'analysis');
+      $('goTop').onclick=()=>window.scrollTo(0,0);
+      $('findShip').oninput=showHistory;
+      document.querySelector('nav').onclick=e=>{
+        const target=e.target.closest('button[data-view]');if(target)setView(target.dataset.view);
+      };
       $('historyList').onclick=e=>{if(e.target.dataset.open)openShipment(db.entries.find(s=>s.id===e.target.dataset.open))};
-      $('new').onclick=$('btnReset').onclick=()=>create();
       $('demo').onclick=()=>create('demo');$('reset').onclick=()=>create('initial');$('example').onclick=()=>create('v04');
       $('rename').onclick=()=>{
+        if(current.status==='closed'||blocked)return;
         const name=prompt('Nombre del envío',current.title);
-        if(name?.trim()){current.title=name.trim().slice(0,75);render();save()}
+        if(name?.trim()){current.title=name.trim().slice(0,75);changed()}
       };
+      function boot(){
+        for(const type of ['input','change','click','submit']){
+          $('shipment').addEventListener(type,e=>{
+            if((blocked||current?.status==='closed') && e.target.closest('input,select,button,form') &&
+              !e.target.closest('#reopen,#analysisJump,#goTop,#btnCopy,#export,#showCosts')){
+              e.preventDefault();e.stopImmediatePropagation();
+            }
+          },true);
+        }
+        try{
+          lastSaved=localStorage.getItem(storageKey);
+          db=restore(k=>testing&&k!==storageKey?null:localStorage.getItem(k));
+          if(!db.code&&window.crypto?.subtle)db.code=randomCode();
+          if(!lastSaved||JSON.parse(lastSaved).code!==db.code)persist();
+        }catch{
+          blocked=true;db=restore(()=>null);
+          warn('No se pudo leer el historial. Tus datos anteriores quedan intactos. Comprueba el almacenamiento y recarga para continuar.');
+        }
+        for(const [k,id] of [['pack','prefPack'],['freight20','pref20'],['freight10','pref10']]){
+          $(id).value=db.prefs[k];$(id).oninput=()=>{db.prefs[k]=$(id).value;save(false)};
+        }
+        if(db.active)openShipment(db.entries.find(s=>s.id===db.active),false);else start();
+        if(testing)document.querySelector('.headTitle small').textContent='PRUEBA · Aislada '+sandbox;
+        if(db.review){
+          notice('Envíos recuperados. Revisa el presupuesto anterior y la fecha. Confirma si la entrega en Ciego fue gratis o sigue pendiente.');
+          db.review=false;persist();
+        }
+        if(blocked){$('newAmount').disabled=$('new').disabled=true;return}
+        sync();
+        if('serviceWorker' in navigator&&location.protocol==='https:'){
+          navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready)
+            .then(()=>text('offlineStatus','Disponible sin conexión')).catch(()=>text('offlineStatus','Sin copia para uso offline'));
+        }
+      }
+      function line(label,value,cl=''){
+        return '<div class="'+cl+'"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>';
+      }
       const labels={name:'Producto',type:'Destino',q:'Cantidad',u:'Compra por unidad',n:'Unidades por oferta',p:'Costo de oferta',w:'Peso por unidad',sale:'Venta por unidad',currency:'Moneda',note:'Fuente o nota'};
       function field(r,k,i){
         const tag=' data-k="'+k+'" aria-label="'+labels[k]+' · fila '+(i+1)+'"';
@@ -859,7 +1424,7 @@
           rowKeys.slice(1,-1).map(k=>'<td>'+field(r,k,i)+'</td>').join('')+
           ['buy','land','target','profit','margin'].map(k=>'<td data-out="'+k+'"></td>').join('')+'<td>'+controls(i)+'</td></tr>').join('');
       }
-      function changed(){render();save()}
+      function changed(){if(blocked)return;render();save()}
       $('rows').oninput=e=>{
         const k=e.target.dataset.k;if(!k)return;
         const i=+e.target.closest('tr').dataset.i;
@@ -868,6 +1433,7 @@
         changed();
       };
       function itemAction(e){
+        if(current.status==='closed'||blocked)return;
         const {edit,del}=e.target.dataset;
         if(edit!==undefined)return startDraft(+edit);
         if(del===undefined)return;
@@ -885,6 +1451,7 @@
         }else $(k).value=v??'';
       }
       function startDraft(index=-1){
+        if(current.status==='closed'||blocked)return;
         if(current.draft&&current.draft.index!==index&&!confirm('¿Descartar el artículo que estás editando?'))return;
         if(!current.draft||current.draft.index!==index)current.draft={index,r:index<0?mk('',1,'','','',''):{...current.rows[index]}};
         loadDraft();changed();$('name').focus();$('editor').scrollIntoView();
@@ -915,10 +1482,10 @@
           (o.hasOwn&&x.buy!==null?'<p>Consumo propio total <b>'+money(o.own)+'</b>. '+coverageText(o)+'</p>':'')+
           (needs.length?'<p class="hint">'+esc(needs.join(' '))+'</p>':'')+
           (x.land!==null&&c.active.length>1&&!c.byWeight?'<p class="hint">Flete estimado por valor de compra.</p>':'');
-        const markup=suggested(c.products[i],c,'markup'),margin=suggested(c.products[i],c,'margin');
+        const markup=suggested(x,o.estimate,'markup'),margin=suggested(x,o.estimate,'margin');
         const choose=(v,label)=>'<button type="button" data-price="'+v+'">'+label+' · '+price(v,r.currency)+'</button>';
         $('suggestions').innerHTML=personal?'':margin===null||markup===null?'<p class="hint">Completa la compra y los gastos. Si vendes en CUP, indica la tasa de cambio.</p>':
-          '<div class="tools">'+choose(markup,'Sumar '+c.goal+'% al costo')+choose(margin,'Ganar '+c.goal+'% de lo que cobro')+'</div>'+
+          (o.missing.length?'<p class="hint">Precios provisionales con los gastos conocidos.</p>':'')+'<div class="tools">'+choose(markup,'Sumar '+c.goal+'% al costo')+choose(margin,'Ganar '+c.goal+'% de lo que cobro')+'</div>'+
           '<small>La primera opción suma el porcentaje al costo para recuperar la inversión. La segunda deja ese porcentaje de lo que cobras como ganancia.'+
           (c.reserve||c.selling?' Ambas cubren la reserva y el gasto de venta.':'')+' Al elegir, el precio queda fijo. Puedes cambiarlo.</small>';
       }
@@ -934,6 +1501,7 @@
       $('cancel').onclick=()=>{current.draft=null;loadDraft();changed()};
       $('editor').onsubmit=e=>{
         e.preventDefault();
+        if(!current?.draft||current.status==='closed'||blocked)return;
         const {r,index}=current.draft;
         let error='';
         if(!r.name.trim())error='Escribe el producto.';
@@ -946,13 +1514,14 @@
         current.draft=null;loadDraft();drawRows();changed();window.scrollTo(0,0);
       };
       function showRate(){
-        $('rateField').hidden=!document.body.classList.contains('analysis')&&!current.rows.some(r=>r.type==='venta'&&r.currency==='CUP')&&!(current.draft?.r.type==='venta'&&current.draft.r.currency==='CUP');
+        $('rateField').hidden=!(current.settings.deliveryMode==='paid'&&current.settings.deliveryCurrency==='CUP')&&!document.body.classList.contains('analysis')&&!current.rows.some(r=>r.type==='venta'&&r.currency==='CUP')&&!(current.draft?.r.type==='venta'&&current.draft.r.currency==='CUP');
       }
       for(const k of [...Object.keys(defaults),'inEnvio']){
         if(!$(k))continue;
         $(k).oninput=e=>{
           const a=current.settings;
           a[k==='inEnvio'?'freight'+a.pack:k]=e.target.value;
+          if(k==='deliveryMode'&&a.deliveryMode==='free')a.delivery=$('delivery').value='';
           if(k==='pack')$('inEnvio').value=a['freight'+a.pack];
           changed();
         };
@@ -960,57 +1529,71 @@
       function render(){
         const o=overview(current),c=o.c,a=current.settings;
         text('title',current.title);$('demoNote').hidden=!current.demo;
-        const invalid=o.budget===null&&String(a.budget??'').trim()!=='';
+        const invalid=!(o.budget>0);
         $('budget').setAttribute('aria-invalid',String(invalid));
         text('balanceLabel',o.budget===null?'Saldo':o.label);
         text('balance',o.balance===null?'—':money(Math.abs(o.balance)));
         $('balance').classList.toggle('loss',o.over);
         $('spentBar').style.width=(o.budget>0?Math.min(100,100*o.spend/o.budget):o.over?100:0)+'%';
         $('spentBar').classList.toggle('over',o.over);
-        text('merc',money(c.known));text('expensesSum',money(o.fees));
-        text('costLabel',o.partial?'Inversión conocida':'Inversión total');
-        text('stCostoUsd',money(o.spend));
-        text('salesLabel',o.incomplete&&o.priced.length?'Ventas con precio':'Ventas previstas');
-        text('stIngresoUsd',money(o.sales));
-        const waiting=!c.active.length?'Sin artículos':!c.business.length?'Uso personal':'Pendiente';
-        text('profitLabel',o.resultLabel);
-        text('vBig',o.profit===null?waiting:money(o.profit));
-        $('vBig').classList.toggle('loss',o.profit<0);
-        $('vBig').classList.toggle('waiting',o.profit===null);
+        text('shipDate',dateLabel(current.date));$('dateEdit').value=current.date;
+        text('statusBadge',states[current.status]);$('statusBadge').dataset.state=current.status;
+        const commercial=sum(c.business.map(x=>x.buy??0)),personal=c.known-commercial;
+        const feeNames=['Agencia','Gestora','Entrega en Ciego','Comisión de envío','Comisión fija','Aduana','Otros gastos'];
+        const fees=Object.values(c.charges).map((v,i)=>v>0?line(feeNames[i],money(v),'subtle'):'').join('');
+        $('accounts').innerHTML=line('Compras para vender',money(commercial))+line('Compras para ti',money(personal))+
+          line('Gastos anotados',money(o.fees))+fees+line(o.partial?'Invertido hasta ahora':'Inversión total',money(o.spend),'total');
         const alerts=[];
-        if(invalid)alerts.push('Revisa el presupuesto. Usa un importe de cero o más.');
+        if(invalid||!(o.budget>0))alerts.push('Indica un presupuesto mayor que cero.');
         if(o.over)alerts.push('Superaste el presupuesto.');
-        if(o.missing.length)alerts.push('Falta descontar '+o.missing.join(', ')+'. Si no te cobran, escribe 0.');
-        if(o.incomplete&&o.priced.length)alerts.push('Ventas y ganancia de '+o.priced.length+' de '+c.business.length+' productos. Faltan precios o la tasa de cambio.');
-        const unpriced=c.business.filter(x=>num(x.r.sale)===null);
-        if(unpriced.length)alerts.push('Indica el precio de venta de '+unpriced.slice(0,2).map(x=>x.r.name||'cada artículo').join(' y ')+(unpriced.length>2?' y '+(unpriced.length-2)+' más':'')+'.');
-        alerts.push(...c.issues.filter(t=>!t.startsWith('Falta confirmar')&&t!=='Faltan precios de venta.'&&t!=='Solo hay artículos personales.'));
+        if(o.missing.length)alerts.push('Pendiente de descontar · '+o.missing.join(', ')+'.');
+        if(!c.complete)alerts.push('Hay compras sin costo confirmado.');
+        if(c.overweight)alerts.push('Revisa el peso del paquete.');
         text('pending',alerts.join(' '));
-        const msg=[];
-        if(!c.active.length)msg.push('Anota tu primer artículo.'+(o.budget===null?'':' El saldo ya descuenta los gastos indicados.'));
-        if(c.margin!==null)msg.push('Margen '+pct(c.margin)+' sobre las ventas.');
-        $('ownResult').hidden=!o.hasOwn;
-        text('ownCost',money(o.own));
-        text('afterLabel',o.net===null?'Después del consumo':o.net<0?'Déficit tras el consumo':'Ganancia tras el consumo');
-        text('afterOwn',o.net===null?'Pendiente':money(Math.abs(o.net)));
-        $('afterOwn').classList.toggle('loss',o.net<0);
-        text('coverage',coverageText(o));
-        if(c.reserve||c.selling)msg.push('Reserva '+a.reserva+'% · Gasto de venta '+a.venta+'%.');
-        if(current.local.length)msg.push('Compras locales aparte en Análisis.');
-        text('vSub',msg.join(' '));text('feeTotal',money(o.fees)+(o.missing.length?' hasta ahora':''));
-        $('sentField').hidden=num(a.commission)===0;showRate();
-        text('feeNote', [num(a.commission)!==0?'Comisión sobre el dinero enviado sin incluir el cargo · '+money(c.transfer):'',
-          num(a.wu)||num(a.inOtros)||num(a.aduana)?'Incluye gastos adicionales de Análisis.':''].filter(Boolean).join(' '));
+        const est=o.estimate,completeSales=!o.incomplete&&o.sales!==null;
+        const gross=completeSales&&c.complete?o.sales-commercial:null;
+        const extra=est.profit===null?null:est.sales*est.selling/100+est.commercial*est.reserve/100;
+        const total=o.net===null?'Pendiente':money(o.net);
+        const color=o.net===null||o.net===0?'wait':o.net>0?'good':'bad';
+        $('earnings').innerHTML=line(o.incomplete?'Ventas con precio':'Ventas previstas',money(o.sales))+
+          line('Menos compras para vender',money(commercial))+
+          line('Ganancia antes de gastos',money(gross),'total')+
+          line('Menos gastos del envío',money(o.fees))+
+          (c.reserve||c.selling?line('Menos reserva y gasto de venta',money(extra)):'')+
+          (o.hasOwn?line('Menos compras para ti',money(personal)):'')+
+          line((o.missing.length?'Provisional · ':'')+(o.hasOwn?'Tras tu consumo':'Ganancia prevista'),total,'bottomline '+color);
+        text('conclusion',!c.active.length?'Anota un artículo para calcular la ganancia.':
+          !c.business.length?'Solo hay consumo propio. Añade artículos para vender si quieres cubrirlo.':
+          o.incomplete?'Faltan precios de venta o la tasa en CUP. '+(o.profit!==null?'Ganancia de los artículos con precio, con los gastos conocidos · '+money(o.profit):''):
+          o.net===null?'Revisa los importes y el reparto de gastos en Análisis.':
+          o.hasOwn?coverageText(o):o.net<0?'Con estos precios perderías '+money(-o.net)+'.':o.net===0?'Recuperarías lo invertido sin ganancia.':'Si vendes todo a estos precios, ganarías '+money(o.net)+'.');
+        const msg=['Las ventas son estimadas. No aumentan tu presupuesto.'];
+        if(o.missing.length)msg.push('Los gastos pendientes pueden cambiar el resultado.');
+        if(current.local.length)msg.push('Las compras locales se calculan aparte.');
+        text('vSub',msg.join(' '));
+        text('feeTotal',money(o.fees)+(o.missing.length?' hasta ahora':''));
+        $('sentField').hidden=!(num(a.commission)>0);showRate();
+        $('deliveryFields').hidden=a.deliveryMode!=='paid';
+        text('deliveryNote',deliveryText(a));
+        text('feeNote',num(a.commission)>0?'Comisión calculada sobre el dinero enviado · '+money(c.transfer):'');
         text('methodNote',!c.active.length?'':(c.byWeight?'Flete por peso.':'Flete estimado por valor de compra.')+' Los importes por pieza se redondean al mostrarlos.'+(c.kg?' Peso anotado '+c.kg.toFixed(2)+' kg.':''));
+        text('closeAmount',money(o.spend));
         $('listSection').hidden=!current.rows.length;
         const quantity=sum(c.active.map(x=>x.q||0));
         text('units',c.active.every(x=>x.q!==null)?quantity+(quantity===1?' unidad':' unidades'):'Cantidad pendiente');
         $('prodList').innerHTML=o.estimate.products.map((x,i)=>{
           const r=x.r;
-          const parts=x.land===null?'':'<p class="costParts">Compra '+money(x.buy/x.q)+' + flete '+money(x.freight/x.q)+' + otros '+money(x.other/x.q)+'</p>';
+          const parts=x.land===null?'':'<p class="costParts">Por unidad · Compra '+money(x.buy/x.q)+' + flete '+money(x.freight/x.q)+' + otros '+money(x.other/x.q)+'</p>';
+          const gross=x.price!=null&&x.buy!==null&&x.q?x.price*x.q-x.buy:null;
+          const profit=x.profit===null?null:x.profit*x.q;
           return '<div class="item"><div class="line"><strong>'+esc(r.name||'Sin nombre')+' × '+(x.q??'—')+'</strong><b>'+money(x.buy)+'</b></div>'+
-            '<p>'+(o.missing.length?'Provisional · ':'')+'Puesta en Cuba <b>'+money(x.land)+'</b> por pieza</p>'+parts+
-            (r.type==='personal'?'<small>Consumo propio · '+money(x.land===null?null:x.land*x.q)+' con gastos</small>':'<p>Venta '+price(num(r.sale),r.currency)+' · Te queda <b class="'+tone(x.profit)+'">'+money(x.profit)+'</b> c/u</p>')+
+            '<p>'+(r.type==='personal'?'Consumo propio':'Para venta · '+price(num(r.sale),r.currency)+' c/u')+'</p>'+
+            '<div class="ledger">'+line('Costo en Cuba por unidad',money(x.land))+
+            (r.type==='personal'?line('Tu compra con gastos',money(x.land===null?null:x.land*x.q),'total'):
+              line('Ganancia sin gastos',gross===null?'—':money(gross/x.q)+' c/u · '+money(gross)+' total')+
+              line('Ganancia con gastos',profit===null?'—':money(x.profit)+' c/u · '+money(profit)+' total','total '+tone(profit)))+
+            '</div>'+parts+(o.missing.length?'<small>Provisional hasta confirmar gastos.</small>':'')+
+            (r.note?'<p class="minor">'+esc(r.note)+'</p>':'')+
             '<div class="tools">'+controls(i)+'</div></div>';
         }).join('');
         c.products.forEach((x,i)=>{
@@ -1022,7 +1605,7 @@
           }
         });
         text('dataNote',c.issues.join(' ')||'Una cantidad de 0 excluye el producto. El guion indica un dato pendiente o que no aplica.');
-        const summary=[['Presupuesto',money(o.budget)],[o.label,o.balance===null?'—':money(Math.abs(o.balance))],['Compra conocida',money(c.known)],['Inversión total',money(c.total)],['Inversión comercial',money(c.commercial)],['Consumo propio',money(c.personal)],...(o.hasOwn?[[o.missing.length?'Tras consumo (provisional)':'Tras consumo',money(o.net)]]:[]),['Ventas previstas',money(c.sales)],['Ganancia',money(c.profit)],['Margen',pct(c.margin)],['Peso total',c.kg?c.kg.toFixed(2)+' kg':'—']];
+        const summary=[['Presupuesto',money(o.budget)],[o.label,o.balance===null?'—':money(Math.abs(o.balance))],['Compra conocida',money(c.known)],['Inversión total',money(c.total)],['Inversión comercial',money(c.commercial)],['Consumo propio',money(c.personal)],...(o.hasOwn?[[o.missing.length?'Tras consumo (provisional)':'Tras consumo',money(o.net)]]:[]),['Ventas previstas',money(c.sales)],['Ganancia comercial',money(c.profit)],['Margen',pct(c.margin)],['Peso total',c.kg?c.kg.toFixed(2)+' kg':'—']];
         $('recap').innerHTML=summary.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
         const costoTotalUSD=c.total;
         function barra(idBar,idVal,valor){
@@ -1039,16 +1622,16 @@
         }).join('');
         const z=scenario(c,a);
         text('scenarioResult',z?'Cobros '+money(z.receipts)+' · Saldo '+money(z.balance)+' · '+(z.threshold>1?'No se recupera la inversión con esa rebaja.':'Necesitas vender el '+pct(z.threshold)+' para recuperar la inversión.'):'Completa los precios y los gastos. Usa porcentajes entre 0 y 100.');
-        renderSimulator();renderLocal();preview();
+        renderSimulator();renderLocal();preview();lockView();
         $('resumenBox').style.display='none';text('copyMsg','');
       }
       function renderSimulator(){
         const cost=num($('simCost').value), rate=num($('simRate').value);
         document.querySelectorAll('.rateLabel').forEach(el=>el.textContent=rate??'—');
-        const ok=cost>0&&rate!==null&&rate<100;
-        const mp=ok?ceilCent(cost*(1+rate/100)):null, gp=ok?ceilCent(cost/(1-rate/100)):null;
-        text('markupPrice',money(mp));text('markupProfit',money(ok?mp-cost:null));text('markupMargin',pct(ok?(mp-cost)/mp:null));
-        text('marginPrice',money(gp));text('marginProfit',money(ok?gp-cost:null));text('marginMarkup',pct(ok?(gp-cost)/cost:null));
+        const validCost=cost>0&&rate!==null, ok=validCost&&rate<100;
+        const mp=validCost?ceilCent(cost*(1+rate/100)):null, gp=ok?ceilCent(cost/(1-rate/100)):null;
+        text('markupPrice',money(mp));text('markupProfit',money(validCost?mp-cost:null));text('markupMargin',pct(validCost?(mp-cost)/mp:null));
+        text('marginPrice',validCost&&rate>=100?'No es posible':money(gp));text('marginProfit',money(ok?gp-cost:null));text('marginMarkup',pct(ok?(gp-cost)/cost:null));
       }
       document.querySelectorAll('[data-scenario]').forEach(button=>button.onclick=()=>{
         const [sold,discount]=button.dataset.scenario.split(',');
@@ -1083,7 +1666,7 @@
       }
       $('export').onclick=()=>{
         const o=overview(current),c=o.c;
-        const lines=[['Envío',current.title],['Ejemplo',current.demo?'Sí':'No'],...Object.entries(current.settings),[],
+        const lines=[['Envío',current.title],['Fecha',current.date],['Estado',states[current.status]],['Entrega USD',deliveryCost(current.settings)],['Historial de cambios',current.audit.map(e=>e.label+' '+new Date(e.at).toLocaleString('es')).join(' / ')],['Ejemplo',current.demo?'Sí':'No'],...Object.entries(current.settings),[],
           ['Inversión conocida USD',o.spend],['Saldo USD',o.balance],[o.resultLabel+' USD',o.profit],
           ['Consumo propio con gastos USD',o.own],['Después del consumo USD',o.net],
           ['Pendientes',c.issues.join(' ')],[],
@@ -1101,10 +1684,10 @@
       };
       $('btnCopy').addEventListener('click',function(){
         const o=overview(current),c=o.c;
-        const lineas=[current.title+(current.demo?' · EJEMPLO':''),'Paquete '+current.settings.pack+' kg · USD',
+        const lineas=[current.title+(current.demo?' · EJEMPLO':''),current.date+' · '+states[current.status],'Paquete '+current.settings.pack+' kg · USD',
           ...(o.budget===null?[]:['Presupuesto '+money(o.budget),o.label+' '+money(Math.abs(o.balance))]),
           ...c.active.map(x=>'• '+x.r.name+' × '+(x.q??'—')+' · Compra '+money(x.buy)+' · Costo c/u '+money(x.land)+(x.r.type==='personal'?' · Personal':' · Venta c/u '+price(num(x.r.sale),x.r.currency)+' · Ganancia c/u '+money(x.profit))),
-          'Compra conocida '+money(c.known),'Agencia '+money(c.freight),'Gestora '+money(c.helper),'Entrega '+money(c.charges['entrega en Cuba']),
+          'Compra conocida '+money(c.known),'Agencia '+money(c.freight),'Gestora '+money(c.helper),'Entrega en Ciego '+deliveryText(current.settings),
           'Comisión '+money(c.transfer),(o.missing.length?'Gastos conocidos ':'Gastos totales ')+money(o.fees),(o.partial?'Inversión conocida ':'Inversión ')+money(o.spend),(o.incomplete?'Ventas con precio ':'Ventas previstas ')+money(o.sales),o.resultLabel+' '+money(o.profit),'Margen '+pct(c.margin),
           ...(o.hasOwn?['Consumo propio con gastos '+money(o.own),coverageText(o)]:[]),...c.issues];
         const texto=lineas.join('\n');
@@ -1123,7 +1706,7 @@
         });
 
 
-      openShipment(db.entries.find(s=>s.id===db.active));
+      boot();
     })();
     </script>
   </body>
