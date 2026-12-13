@@ -2,13 +2,11 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Calculadora de encargo</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>Envíos Panamá · Calculadora de encargo</title>
     <style>
       :root {
         --bg: #eef2ee;
@@ -58,18 +56,6 @@
       .wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 64px; }
       .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 
-      /* ---------- Encabezado ---------- */
-      header { margin-bottom: 18px; }
-      h1 { font-size: clamp(1.7rem, 5.5vw, 2.4rem); line-height: 1.08; margin: 0 0 8px; font-weight: 800; letter-spacing: -.01em; }
-      h1 .accent { color: var(--green); }
-      .lede { margin: 0; color: var(--ink-soft); font-size: 1rem; max-width: 56ch; }
-      .flow {
-        display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
-        margin-top: 14px; font-size: .82rem; font-weight: 600; color: var(--ink-soft);
-      }
-      .flow .step { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; min-height: 32px; display: inline-flex; align-items: center; }
-      .flow .arrow { color: var(--amber); font-weight: 700; }
-
       /* ---------- Tarjetas / secciones ---------- */
       section.card {
         background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
@@ -85,19 +71,7 @@
       }
       @media (prefers-color-scheme: dark) { .step-num { color: #0c2318; } }
 
-      /* ---------- Productos ---------- */
-      .prod-head, .prod-row {
-        display: grid; gap: 8px;
-        grid-template-columns: 1fr 62px 104px 118px 40px;
-        align-items: end;
-      }
-      .prod-head { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); padding: 0 2px 6px; }
-      .prod-row { padding: 10px 0; border-top: 1px dashed var(--line); }
-      .prod-row:first-of-type { border-top: none; }
-      label.f { display: block; }
-      label.f span { display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); margin-bottom: 4px; }
-      .prod-head + .prod-row label.f span, .prod-row label.f span.mobile-only { display: none; }
-      input[type="text"], input[type="number"] {
+      input[type="text"], input[type="number"], select {
         width: 100%; min-height: 44px; padding: 9px 10px;
         border: 1.5px solid var(--line); border-radius: 9px;
         background: var(--surface-2); color: var(--ink);
@@ -105,47 +79,10 @@
       }
       input:focus { outline: 2px solid var(--green); outline-offset: 1px; border-color: var(--green); }
       input[type="number"] { font-family: "IBM Plex Mono", ui-monospace, monospace; }
-      .btn-remove {
-        width: 40px; height: 44px; border-radius: 9px; border: 1.5px solid var(--line);
-        background: transparent; color: var(--ink-soft); font-size: 1.15rem; cursor: pointer; line-height: 1;
-      }
-      .btn-remove:hover { color: var(--red); border-color: var(--red); }
-      .prod-total { font-size: .85rem; color: var(--ink-soft); margin-top: 2px; grid-column: 1 / -1; }
-      .prod-total b { color: var(--ink); }
-
-      .btn-add {
-        margin-top: 12px; min-height: 44px; padding: 10px 16px; width: 100%;
-        border: 1.5px dashed var(--green); border-radius: 10px; background: var(--green-soft);
-        color: var(--green-dark); font: inherit; font-weight: 700; cursor: pointer;
-      }
-      .btn-add:hover { filter: brightness(.97); }
-
-      /* ---------- Gastos ---------- */
-      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-      .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
       .hint { font-size: .82rem; color: var(--ink-soft); margin-top: 6px; }
       .field-note { font-size: .8rem; color: var(--ink-soft); margin-top: 5px; }
 
       /* ---------- Resultado ---------- */
-      .verdict {
-        border-radius: 14px; padding: 20px 18px; margin-bottom: 16px; border: 1.5px solid var(--line);
-        background: var(--surface); box-shadow: var(--shadow);
-      }
-      .verdict .v-label { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-soft); margin: 0 0 4px; }
-      .verdict .v-big { font-size: clamp(1.9rem, 7vw, 2.8rem); font-weight: 800; line-height: 1.05; margin: 0; }
-      .verdict .v-sub { margin: 8px 0 0; color: var(--ink-soft); font-size: .95rem; }
-      .verdict.good { background: var(--green-soft); border-color: var(--green); }
-      .verdict.good .v-big { color: var(--green-dark); }
-      .verdict.bad { background: var(--red-soft); border-color: var(--red); }
-      .verdict.bad .v-big { color: var(--red); }
-      .verdict.idle .v-big { color: var(--ink-soft); }
-
-      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
-      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); }
-      .stat .s-label { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); margin: 0 0 6px; }
-      .stat .s-value { font-size: 1.28rem; font-weight: 700; margin: 0; }
-      .stat .s-alt { font-size: .85rem; color: var(--ink-soft); margin: 2px 0 0; }
-
       .bar-row { margin: 10px 0; }
       .bar-row .b-top { display: flex; justify-content: space-between; gap: 10px; font-size: .9rem; margin-bottom: 5px; }
       .bar-row .b-top .b-name { color: var(--ink-soft); }
@@ -184,14 +121,6 @@
       footer p { margin: 4px 0; }
 
       @media (max-width: 640px) {
-        .stats { grid-template-columns: 1fr; }
-        .grid-2, .grid-3 { grid-template-columns: 1fr; }
-        .prod-head { display: none; }
-        .prod-row { grid-template-columns: 1fr 1fr 40px; align-items: end; padding: 14px 0; }
-        .prod-row .f-name { grid-column: 1 / -1; }
-        .prod-row .f-venta { grid-column: 1 / 3; }
-        .prod-row .btn-remove { grid-column: 3; grid-row: 2 / 4; height: auto; align-self: stretch; }
-        .prod-row label.f span.mobile-only { display: block; }
         table.break thead { display: none; }
         table.break, table.break tbody, table.break tr, table.break td { display: block; width: 100%; }
         table.break tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -203,78 +132,202 @@
       @media (prefers-reduced-motion: reduce) {
         .bar-fill { transition: none; }
       }
+      [hidden], body:not(.analysis) .extended, body.analysis .simple {display:none!important}
+      body {font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow-wrap:anywhere}
+      .wrap {max-width:1000px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:calc(50px + env(safe-area-inset-bottom))}
+      body:not(.analysis) .wrap {max-width:710px}
+      header, .line, .tools, .pair {display:flex;align-items:center;gap:10px}
+      header, .line {justify-content:space-between}
+      h1 {font-size:1.28rem;letter-spacing:-.04em;margin:0}
+      h3 {font-size:1rem;margin:0 0 8px}
+      header svg {width:36px;height:36px;border-radius:11px;background:var(--green-soft);color:var(--green-dark);padding:6px}
+      .muted,small,.hint {color:var(--ink-soft)}
+      .test {font-size:.74rem;color:var(--green-dark);font-weight:650}
+      nav {position:sticky;top:0;z-index:3;background:var(--bg);display:flex;gap:4px;padding:12px 0}
+      button, summary {cursor:pointer;touch-action:manipulation;font:inherit;font-weight:650}
+      button {color:var(--green-dark);background:var(--green-soft);border:0;border-radius:10px;min-height:44px;padding:8px 13px;font-size:.9rem}
+      nav button {flex:auto;padding:6px;background:transparent;color:var(--ink-soft);font-size:.89rem}
+      nav button[aria-pressed=true] {background:var(--surface);color:var(--green-dark);box-shadow:var(--shadow)}
+      .textBtn {background:transparent;padding:6px}
+      .danger {color:var(--red);background:transparent}
+      .hero {background:linear-gradient(115deg,#103f34,#105947);color:#fff;border-radius:19px;padding:18px 20px;margin-bottom:14px;font-variant-numeric:tabular-nums}
+      .hero small,.hero .textBtn {color:#cff1df}
+      .hero .textBtn {min-height:32px;font-size:.83rem}
+      .hero h2 {font-size:.98rem}
+      .hero #vBig {font-size:clamp(1.7rem,7vw,2.55rem);line-height:1.2;font-weight:740;letter-spacing:-.04em}
+      .hero .figures {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #ffffff3d;margin-top:14px;padding-top:11px;gap:10px}
+      .figures strong,.figures small,.compare strong.big {display:block}
+      .hero #vSub {margin:9px 0 0;color:#e2f6ec;font-size:.84rem}
+      .hero .loss {color:#ffd1b5}
+      #add {width:100%;margin-bottom:14px}
+      .form-grid,.compare,.recommend {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      .form-grid>* {min-width:0}
+      label {font-size:.85rem;color:var(--ink-soft);font-weight:550;display:block}
+      label input,select {margin-top:4px}
+      .full {grid-column:1/-1}
+      input,select {min-width:0;font-variant-numeric:tabular-nums}
+      input[aria-invalid=true] {border-color:var(--red)}
+      .tools {flex-wrap:wrap;margin:10px 0}
+      .item {border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+      .item .line {align-items:baseline}
+      .item .line b {text-align:right;flex:none;max-width:55%}
+      .item .line strong {min-width:0}
+      .item .pair {flex-wrap:wrap}
+      .figures strong {letter-spacing:-.025em}
+      .hero .figures.long {grid-template-columns:1fr}
+      .figures.long div {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+      .figures.long strong {max-width:100%}
+      .item .costParts {font-size:.8rem;color:var(--ink-soft)}
+      #jump {display:inline-flex;align-items:center;min-height:44px}
+      #showCosts {padding:6px 0}
+      .item .textBtn {text-align:left}
+      #localRows input {min-width:90px}
+      .pair h2 {font-size:1.05rem}
+      .pair h2, .pair small {flex:none}
+      .item .line {flex-wrap:nowrap}
+      .item p,.hint {margin:4px 0}
+      .item .tools {margin:2px 0 4px;gap:6px}
+      .item button {padding:6px 10px}
+      .soft,.compare>div,.callout {padding:12px;border-radius:12px;background:var(--surface-2);margin:10px 0}
+      .compare .big {font-size:1.4rem;color:var(--green-dark)}
+      .formula,.callout,.soft,.item p {font-size:.88rem}
+      .callout {background:var(--amber-soft)}
+      section,form {scroll-margin-top:78px}
+      #editor {margin-bottom:14px;border:1px solid var(--green);border-radius:14px;padding:16px;background:var(--surface)}
+      #editor .actions {margin-top:14px}
+      .table-wrap {overflow:auto;margin:12px 0;max-height:72vh;border:1px solid var(--line);border-radius:10px}
+      .table-wrap table {border-spacing:0;font-size:.88rem;min-width:100%}
+      .table-wrap th,.table-wrap td {text-align:left;padding:9px;vertical-align:top;border-bottom:1px solid var(--line);background:var(--surface);min-width:105px}
+      .table-wrap th {position:sticky;top:0;z-index:1;background:var(--surface-2);font-size:.78rem}
+      #tablaDetalle tr>:first-child {position:sticky;left:0;min-width:165px;width:165px;box-shadow:2px 0 3px #0001}
+      #tablaDetalle th:first-child {z-index:2}
+      #tablaDetalle input,#tablaDetalle select {margin:0 0 4px;padding:7px;min-width:86px}
+      #tablaDetalle select {min-width:106px}
+      .research {width:1100px}
+      .research a,a {color:var(--green-dark)}
+      .research td {min-width:160px}
+      details {margin:12px 0}
+      summary {padding:10px 0;color:var(--green-dark)}
+      .bar-row .b-top {flex-wrap:wrap}
+      .actions button {flex:1 1 auto}
+      #saveNote {margin:12px 0;font-size:.82rem}
+      #recap {display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+      #recap div {border-left:3px solid var(--line);padding:0 10px}
+      #recap strong {display:block}
+      .scenario-buttons {margin:12px 0}
+      .scenario-buttons .secondary {flex:1 1 110px}
+      .neg {color:var(--red)}
+      @media(max-width:580px){
+        .wrap {padding-left:12px;padding-right:12px}
+        section.card,#editor {padding:14px}
+        .hero {padding:14px}
+        nav button {font-size:.82rem}
+        .figures strong {font-size:.96rem}
+        .figures small {font-size:.78rem}
+        .compare,.recommend {grid-template-columns:1fr;gap:0}
+        #tablaDetalle tr>:first-child {min-width:120px;width:120px}
+        #tablaDetalle td,#tablaDetalle th {padding:6px}
+        .mono {font-size:.82rem}
+        .form-grid {gap:10px}
+        .actions .btn {font-size:.92rem;padding:10px}
+      }
     </style>
   </head>
   <body>
     <div class="wrap">
       <header>
-        <h1>Calculadora de <span class="accent">encargo</span></h1>
-        <p class="lede">Encargas desde Cuba, tu mensajera compra allá, la agencia te lo envía y tú revendes aquí. Mete los números y mira el <strong>costo total</strong> y <strong>cuánto te queda de ganancia</strong>.</p>
-        <div class="flow" aria-hidden="true">
-          <span class="step">Tú encargas</span><span class="arrow">→</span>
-          <span class="step">Ella compra y empaca</span><span class="arrow">→</span>
-          <span class="step">La agencia envía</span><span class="arrow">→</span>
-          <span class="step">Tú revendes</span>
+        <div class="pair">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 1 22 6.5v11L12 23 2 17.5v-11zM2 6.5 12 12l10-5.5M12 12v11M7 3.7l10 5.6v5"/></svg>
+          <h1>Envíos Panamá</h1>
         </div>
+        <span class="test">Versión de prueba</span>
       </header>
-
-      <!-- 1 · Productos -->
-      <section class="card" aria-labelledby="h-prod">
-        <div class="card-head"><h2 id="h-prod"><span class="step-num">1</span>Lo que encargas</h2></div>
-        <p class="card-sub">Cada producto con su precio de compra allá y a cuánto piensas venderlo aquí.</p>
-
-        <div class="prod-head" aria-hidden="true">
-          <span>Producto</span><span>Cant.</span><span>Costo c/u (USD)</span><span id="head-venta">Venta c/u (USD)</span><span></span>
-        </div>
-        <div id="prodList"></div>
-
-        <button class="btn-add" id="btnAdd" type="button">+ Agregar otro producto</button>
-      </section>
-
-      <!-- 2 · Gastos -->
-      <section class="card" aria-labelledby="h-gastos">
-        <div class="card-head"><h2 id="h-gastos"><span class="step-num">2</span>Gastos del encargo</h2></div>
-        <p class="card-sub">Además de la mercancía, esto también sale de tu bolsillo.</p>
-        <div class="grid-3">
-          <label class="f"><span>Envío de la agencia (USD)</span>
-            <input type="number" id="inEnvio" min="0" step="0.01" inputmode="decimal" placeholder="0.00" />
-          </label>
-          <label class="f"><span>Pago a la mensajera (USD)</span>
-            <input type="number" id="inMensajera" min="0" step="0.01" inputmode="decimal" placeholder="0.00" />
-            <span class="field-note" style="text-transform:none; letter-spacing:0; font-weight:400;">Por su tiempo: comprar y organizar el envío.</span>
-          </label>
-          <label class="f"><span>Otros gastos (USD)</span>
-            <input type="number" id="inOtros" min="0" step="0.01" inputmode="decimal" placeholder="0.00" />
-          </label>
-        </div>
-      </section>
-
-      <!-- Resultado -->
-      <div class="verdict idle" id="verdict" role="status">
-        <p class="v-label">Ganancia si revendes todo</p>
-        <p class="v-big" id="vBig">Completa los datos</p>
-        <p class="v-sub" id="vSub">Agrega al menos un producto con su costo y su precio de venta.</p>
-      </div>
-
-      <div class="stats">
-        <div class="stat">
-          <p class="s-label">Costo total del encargo</p>
-          <p class="s-value mono" id="stCostoUsd">$0.00</p>
-        </div>
-        <div class="stat">
-          <p class="s-label">Si revendes todo, entra</p>
-          <p class="s-value mono" id="stIngresoUsd">$0.00</p>
-        </div>
-        <div class="stat">
-          <p class="s-label">Para no perder, vende por</p>
-          <p class="s-value mono" id="stMinUsd">$0.00</p>
-          <p class="s-alt" id="stMinUnidad">— por unidad</p>
-        </div>
-      </div>
-
+      <nav aria-label="Vistas">
+        <button data-view="home" aria-pressed="true">Inicio</button>
+        <button data-view="analysis" aria-pressed="false">Análisis detallado</button>
+        <button data-view="history" aria-pressed="false">Historial</button>
+      </nav>
+      <div id="warning" class="callout" role="alert" hidden></div>
+      <main id="shipment">
+        <section class="hero" aria-label="Resumen del envío">
+          <div class="line"><h2 id="title"></h2><button id="rename" class="textBtn">Renombrar</button></div>
+          <div id="demoNote" hidden>SIMULACIÓN · Datos de ejemplo</div>
+          <small>Ganancia si vendes todo · USD</small>
+          <div id="vBig" aria-live="polite"></div>
+          <div class="figures">
+            <div><small>Compras</small><strong id="merc"></strong></div>
+            <div><small>Inversión</small><strong id="stCostoUsd"></strong></div>
+            <div><small>Ventas</small><strong id="stIngresoUsd"></strong></div>
+          </div>
+          <p id="vSub"></p>
+        </section>
+        <button id="add" class="btn btn-primary">＋ Anotar artículo</button>
+        <form id="editor" hidden novalidate>
+          <div class="line"><h2 id="editorTitle">Anotar artículo</h2><button class="textBtn" type="button" id="cancel">Cancelar</button></div>
+          <div class="form-grid">
+            <label class="full">Producto<input id="name" type="text" placeholder="Ej. Alarma solar" maxlength="120"></label>
+            <label>Cantidad<input id="q" type="text" inputmode="numeric" value="1"></label>
+            <label>Compra c/u · USD<input id="u" type="text" inputmode="decimal" placeholder="0.00"></label>
+            <label id="saleField">Venta c/u<input id="sale" inputmode="decimal" type="text" placeholder="Por decidir"></label>
+            <label id="coinField">Moneda de venta<select id="currency"><option>USD</option><option>CUP</option></select></label>
+          </div>
+          <div id="draftPrice" class="soft" aria-live="polite"></div>
+          <button id="suggest" type="button">Sugerir precio</button>
+          <div id="suggestions" hidden></div>
+          <details id="more"><summary>Peso, ofertas y uso personal</summary>
+            <div class="form-grid">
+              <label>Peso c/u · kg<input type="text" id="w" inputmode="decimal"></label>
+              <label>Destino<select id="type"><option value="venta">Venta</option><option value="personal">Personal</option></select></label>
+              <label>Unidades por oferta<input type="text" id="n" inputmode="numeric"></label>
+              <label>Oferta · USD total<input type="text" id="p" inputmode="decimal"></label>
+              <label class="full">Fuente o nota<input id="note" type="text"></label>
+            </div>
+          </details>
+          <div id="formError" role="alert" class="neg"></div>
+          <div class="actions"><button class="btn btn-primary" id="submit">Guardar artículo</button></div>
+        </form>
+        <section class="card simple" id="listSection" hidden>
+          <div class="line"><div class="pair"><h2>Artículos</h2><small id="units"></small></div><button id="showCosts" class="textBtn">Ver gastos ↓</button></div>
+          <div id="prodList"></div>
+        </section>
+        <section class="card" id="expenses">
+          <div class="line"><h2>Gastos del envío</h2><b id="feeTotal"></b></div>
+          <p class="card-sub">Importes en USD. Escribe 0 si no te cobran.</p>
+          <div class="form-grid" id="settings">
+            <label>Paquete<select id="pack"><option value="20">20 kg</option><option value="10">10 kg</option></select></label>
+            <label>Agencia<input id="inEnvio" type="text" inputmode="decimal" placeholder="Por cotizar"></label>
+            <label>Gestora<input id="inMensajera" type="text" inputmode="decimal" placeholder="Por confirmar"></label>
+            <label>Entrega en Cuba<input id="delivery" type="text" inputmode="decimal"></label>
+            <label>Comisión de envío de dinero (%)<input id="commission" type="text" inputmode="decimal"></label>
+            <label id="sentField">Dinero enviado<input id="sent" type="text" inputmode="decimal" placeholder="Sin la comisión"></label>
+            <label id="rateField">CUP por USD<input id="tasa" type="text" inputmode="decimal" placeholder="Tasa de reposición"></label>
+            <label class="extended">Comisión fija adicional<input id="wu" type="text" inputmode="decimal"></label>
+            <label class="extended">Aduana<input id="aduana" type="text" inputmode="decimal"></label>
+            <label class="extended">Otros gastos<input id="inOtros" type="text" inputmode="decimal"></label>
+            <label class="extended">Repartir flete<select id="metodo"><option value="auto">Peso si está completo</option><option value="peso">Solo por peso</option><option value="valor">Por valor</option></select></label>
+            <label class="extended">Reserva sobre costo (%)<input id="reserva" type="text" inputmode="decimal"></label>
+            <label class="extended">Gasto de venta (%)<input id="venta" type="text" inputmode="decimal"></label>
+            <label class="extended">Margen deseado (%)<input id="meta" type="text" inputmode="decimal"></label>
+          </div>
+          <p id="feeNote" class="hint"></p>
+          <p id="methodNote" class="hint"></p>
+          <p class="extended hint">El flete se reparte entre todos los artículos. Los demás gastos se distribuyen por valor de compra. La reserva se aparta de la ganancia y el gasto de venta se descuenta de cada cobro.</p>
+        </section>
+        <div class="extended">
+          <section class="card">
+            <h2>Productos del pedido</h2>
+            <p class="card-sub">Desliza la tabla para editar. La oferta se aplica por lotes completos si ahorra dinero. Los importes son en USD salvo la venta que marques en CUP.</p>
+            <div class="table-wrap"><table id="tablaDetalle">
+              <thead><tr><th>Producto / fuente</th><th>Destino</th><th>Cantidad</th><th>USD unidad</th><th>Unid. oferta</th><th>USD oferta</th><th>kg / unidad</th><th>Venta / unidad</th><th>Moneda venta</th><th>Compra total</th><th>Costo real / u.</th><th>Precio objetivo / u.</th><th>Ganancia estimada / u.</th><th>Margen</th><th>Acciones</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table></div>
+            <p class="hint" id="dataNote"></p>
+            <div class="tools"><button id="btnAdd">＋ Añadir producto</button><button id="export">Exportar CSV</button></div>
+            <div id="recap"></div>
+          </section>
       <section class="card" aria-labelledby="h-donde">
         <h2 id="h-donde">¿A dónde se va el dinero?</h2>
-        <p class="card-sub">El reparto del costo total del encargo.</p>
+        <p class="card-sub">El reparto del costo total del envío en USD.</p>
         <div class="bar-row">
           <div class="b-top"><span class="b-name">Mercancía (las compras)</span><span class="mono" id="barMercVal">$0.00 · 0%</span></div>
           <div class="bar-track"><div class="bar-fill fill-merc" id="barMerc"></div></div>
@@ -284,255 +337,635 @@
           <div class="bar-track"><div class="bar-fill fill-env" id="barEnv"></div></div>
         </div>
         <div class="bar-row">
-          <div class="b-top"><span class="b-name">Pago a la mensajera</span><span class="mono" id="barMenVal">$0.00 · 0%</span></div>
+          <div class="b-top"><span class="b-name">Gestora</span><span class="mono" id="barMenVal">$0.00 · 0%</span></div>
           <div class="bar-track"><div class="bar-fill fill-men" id="barMen"></div></div>
         </div>
         <div class="bar-row" id="rowOtrosBar">
-          <div class="b-top"><span class="b-name">Otros gastos</span><span class="mono" id="barOtrVal">$0.00 · 0%</span></div>
+          <div class="b-top"><span class="b-name">Entrega, comisión y otros</span><span class="mono" id="barOtrVal">$0.00 · 0%</span></div>
           <div class="bar-track"><div class="bar-fill fill-otr" id="barOtr"></div></div>
         </div>
       </section>
 
-      <section class="card" aria-labelledby="h-detalle">
-        <h2 id="h-detalle">Detalle por producto</h2>
-        <p class="card-sub">El envío, el pago a la mensajera y los demás gastos se reparten entre los productos según lo que cuesta cada uno. Así sabes el costo real de cada pieza y a partir de qué precio ya ganas.</p>
-        <div id="detalleWrap">
-          <p class="hint" id="detalleVacio">Todavía no hay productos con datos.</p>
-          <table class="break" id="tablaDetalle" style="display:none;">
-            <thead>
-              <tr>
-                <th>Producto</th>
-                <th class="num">Costo real c/u</th>
-                <th class="num">Venta c/u</th>
-                <th class="num">Ganancia c/u</th>
-                <th class="num">Ganancia total</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyDetalle"></tbody>
-          </table>
-        </div>
-      </section>
 
+          <section class="card">
+            <h2>Precios mínimos por artículo</h2>
+            <p class="card-sub">En la moneda de venta, con la reserva y los gastos de venta que elegiste.</p>
+            <table class="break"><thead><tr><th>Artículo</th><th class="num">Para recuperar</th><th class="num">Con margen</th><th class="num">Ganancia total</th></tr></thead><tbody id="priceRows"></tbody></table>
+          </section>
+          <section class="card" id="scenario">
+            <h2>Simula cuánto recuperas</h2>
+      <div class="actions scenario-buttons" aria-label="Escenarios rápidos">
+        <button class="secondary" type="button" data-scenario="100,0">Vender todo</button>
+        <button class="secondary" type="button" data-scenario="80,0">Vender 80%</button>
+        <button class="secondary" type="button" data-scenario="80,20">Vender 80% con rebaja</button>
+      </div>
+      <div class="form-grid">
+        <div><label for="sold">Proporción vendida (%)</label><input id="sold" inputmode="decimal" type="text" min="0" max="100" step="1" value="80"></div>
+        <div><label for="discount">Rebaja sobre el precio (%)</label><input id="discount" inputmode="decimal" type="text" min="0" max="100" step="1" value="0"></div>
+      </div>
+
+            <p id="scenarioResult" class="soft"></p>
+            <small>El saldo descuenta toda la inversión comercial y la reserva. El inventario sin vender queda fuera del cobro.</small>
+          </section>
+    <section class="card" aria-labelledby="sim-title">
+      <h2 id="sim-title">Simulador de margen y recargo</h2>
+      <p><strong>Recargo</strong> se calcula sobre el costo. <strong>Margen</strong> se calcula sobre el precio de venta. Por eso “sumar 30%” no produce un margen de 30%.</p>
+      <div class="form-grid">
+        <div><label for="simCost">Costo puesto en Cuba (USD)</label><input id="simCost" inputmode="decimal" type="text" min="0.01" step="0.01" value="10"></div>
+        <div><label for="simRate">Porcentaje</label><input id="simRate" inputmode="decimal" type="text" min="1" max="95" step="1" value="30"></div>
+      </div>
+      <div class="compare" style="margin-top:12px">
+        <div><h3>Recargo de <span class="rateLabel">30</span>%</h3><div class="big" id="markupPrice">$13.00</div><p>Ganancia: <strong id="markupProfit">$3.00</strong><br>Margen real: <strong id="markupMargin">23.08%</strong></p><div class="formula">precio = costo × (1 + recargo)</div></div>
+        <div><h3>Margen de <span class="rateLabel">30</span>%</h3><div class="big" id="marginPrice">$14.29</div><p>Ganancia: <strong id="marginProfit">$4.29</strong><br>Recargo necesario: <strong id="marginMarkup">42.86%</strong></p><div class="formula">precio = costo ÷ (1 − margen)</div></div>
+      </div>
+      <p class="callout"><strong>Ejemplo con costo de $10 ·</strong> sumar 30% da precio $13 y margen 23.08%. Para conservar 30% de cada venta como ganancia bruta, el precio debe ser $14.29.</p>
+    </section>
+
+
+          <details>
+            <summary>Compras personales y compras locales aparte</summary>
+            <section class="card">
+              <h2>Compras personales</h2>
+              <p class="card-sub">Solo para compras que van fuera de este envío. Si viajan en el paquete, anótalas arriba con destino Personal.</p>
+              <div class="form-grid">
+                <label>Ollas Venezia<input id="cookerQty" type="text" inputmode="numeric"></label>
+                <label>USD por olla<input id="cookerPrice" type="text" inputmode="decimal"></label>
+                <label>Gelatinas<input id="jellyQty" type="text" inputmode="numeric"></label>
+                <label>USD por gelatina<input id="jellyPrice" type="text" inputmode="decimal"></label>
+              </div><p id="personalTotal"></p>
+            </section>
+            <section class="card">
+              <h2>Compras en Cuba</h2><p class="card-sub">No pagan flete ni se suman al envío de Panamá. Para excluir una fila, pon la cantidad en 0.</p>
+              <div class="table-wrap"><table><thead><tr><th>Artículo</th><th>Cantidad</th><th>Compra c/u</th><th>Venta c/u</th></tr></thead><tbody id="localRows"></tbody></table></div>
+              <div class="form-grid"><label>Moneda<select id="localCoin"><option>CUP</option><option>USD</option></select></label><label>Gastos locales en CUP<input id="localExtra" type="text" inputmode="decimal"></label></div>
+              <button id="localAdd">Añadir compra local</button><p id="localTotals"></p>
+            </section>
+          </details>
+
+          <details><summary>Estudio y fuentes del 2 de diciembre de 2026</summary>
+            <p class="callout">Archivo del prototipo. Las cotizaciones y referencias son históricas. No cambian este envío.</p>
+    <section class="card" aria-labelledby="study-title">
+      <h2 id="study-title">Estudio de inversión: Panamá vs. La Habana</h2>
+      <p><strong>Conclusión provisional:</strong> conviene cotizar y probar alarmas, peines antipiojos, moldes y prensas francesas. Ya tenemos la foto del atomizador. Falta confirmar la referencia exacta y cotizar las 12 unidades.</p>
+      <div class="table-wrap"><table class="research">
+        <thead><tr><th>Producto</th><th>Panamá verificable</th><th>La Habana, anuncio reciente</th><th>Umbral logístico para margen 30%</th><th>Lectura</th></tr></thead>
+        <tbody>
+          <tr><td>Alarma solar · 12</td><td>$10/u. informado por el usuario; tienda conocida por su contacto.</td><td>$23/u., Centro Habana, publicado el 2 dic. También se observan $25–$40.</td><td><strong>$6.10/u.</strong> usando venta conservadora de $23; $73.20 para 12.</td><td><span class="status ok">Probar</span> Buen espacio, pero confirmar que sea el mismo modelo.</td></tr>
+          <tr><td>Peine eléctrico antipiojos · 6</td><td>$6/u. por oferta 3×$18 en captura previa.</td><td>$25/u. y $35/u., anuncios del 29 nov–2 dic.</td><td><strong>$11.50/u.</strong> usando venta conservadora de $25; $69 para 6.</td><td><span class="status ok">Probar</span> Alto espacio bruto; revisar filtros, garantía y modelo de succión.</td></tr>
+          <tr><td>Cepillo baby hair · 24</td><td>Sin precio verificable.</td><td>700 CUP/u., Cerro, publicado el 2 dic.</td><td>No calculable sin costo Panamá y tipo de cambio aplicable.</td><td><span class="status pending">Cotizar</span> No comprometer 24 unidades sin costo y conversión.</td></tr>
+          <tr><td>Atomizador manual de peluquería · 12</td><td>Foto recibida: gatillo, frasco verde translúcido y acanalado. Beauty Style es el proveedor habitual. Referencia pública por comprobar: 300 ml, $1.27, código 0487505, con 3 unidades visibles.</td><td>Sin comparable exacto reciente verificado.</td><td>Pendiente de cotización y precio de venta.</td><td><span class="status pending">Cotizar 12</span> Confirmar código, capacidad, color y precio por docena.</td></tr>
+          <tr><td>Difusor silicona · 12</td><td>$6.35/u., American Beauty Supply; 12 en stock el 2 dic. Es precio público, no mayorista confirmado.</td><td>No se localizó anuncio habanero reciente del accesorio exacto.</td><td>No calculable sin venta comparable.</td><td><span class="status pending">Validar demanda</span> Cotizar paquete mayorista y buscar precio local real.</td></tr>
+          <tr><td>Olla Venezia para EcoFlow · personal</td><td>Precio equivalente en Colón pendiente.</td><td><a href="https://www.revolico.com/item/olla-electrica-multifunctional-58321457">Venezia 1.2 L a $38</a>, oferta por reconfirmar.</td><td>Compra personal.</td><td>Verificar 110 V y 300–600 W en la placa.</td></tr>
+          <tr><td>Molde silicona freidora · 12</td><td>$0.50/u. en captura previa.</td><td>$6/u. por molde de 20 cm, Centro Habana, publicado el 30 nov.</td><td><strong>$3.70/u.</strong>; $44.40 para 12.</td><td><span class="status ok">Prioridad</span> Mejor relación entre inversión y espacio de margen; comprobar tamaño y calidad.</td></tr>
+          <tr><td>Prensa francesa · 3</td><td>Oferta 3 por $7, 350 ml, por reconfirmar.</td><td>El antiguo anuncio de $15 fue retirado.</td><td>El ejemplo usaba $12 de venta como supuesto.</td><td>Considerar embalaje y rotura.</td></tr>
+          <tr><td>Gelatina de comer · personal</td><td><a href="https://www.superxtra.com/supermercado/harinas-y-reposteria/oferta-png?map=c%2Cc%2Ccategory-1&amp;page=2">Gel’hada sin sabor a $0.93</a> como referencia.</td><td>Sin comparación local.</td><td>Compra personal.</td><td>Cantidad por definir.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted">Umbral logístico = 70% del precio de venta − costo Panamá. Es el máximo conjunto para flete, gestión, transferencia, aduana, rotura y merma si se exige 30% de margen bruto.</p>
+      <h3 style="margin-top:18px">Venta anunciada vs. mayorista</h3>
+      <div class="recommend">
+        <div><h3>Venta anunciada</h3><p>Los precios de La Habana son precios publicados al público. Son un techo de referencia, no prueba de venta cerrada.</p></div>
+        <div><h3>Mayorista verificable</h3><p>No apareció una tarifa mayorista explícita, con cantidad mínima y precio, para estos productos en La Habana durante el período revisado.</p></div>
+        <div><h3>Decisión correcta</h3><p>Solicitar cotización habanera por 6, 12 y 24 unidades antes de importar. Comparar contra el costo puesto en Cuba, no contra el precio minorista.</p></div>
+      </div>
+    </section>
+
+    <section class="card half"><h2>Riesgos que cambian la ganancia</h2>
+      <ul>
+        <li><strong>Aduana:</strong> 12 o 24 unidades repetidas pueden ser consideradas comerciales. Si se formaliza como importación comercial, las tarifas deben entrar en el costo.</li>
+        <li><strong>Envíos:</strong> la Resolución 197/2026 fija 30% de impuesto para importación comercial mediante envíos; para viajeros aplica escala progresiva desde 15%, además de servicios.</li>
+        <li><strong>Comparabilidad:</strong> potencia, capacidad, tamaño, garantía y calidad pueden explicar una diferencia grande de precio.</li>
+        <li><strong>Liquidez:</strong> artículos de cantidad pendiente no deben entrar en la inversión hasta definir unidades.</li>
+        <li><strong>Mercado:</strong> anuncios renovados no prueban rotación ni precio final negociado.</li>
+      </ul>
+    </section>
+    <section class="card half"><h2>Recomendación de compra</h2>
+      <ol>
+        <li><strong>Primer lote:</strong> confirmar que los modelos sean comparables y ajustar gastos y precios de venta en la calculadora.</li>
+        <li><strong>Prueba pequeña:</strong> 6 peines antipiojos; confirmar filtros y devolución antes de repetir.</li>
+        <li><strong>Frágil:</strong> proteger las tres prensas francesas y contar el embalaje en los gastos.</li>
+        <li><strong>Atomizador:</strong> confirmar precio por docena y comparar el modelo de la foto con las opciones de gatillo manual.</li>
+        <li><strong>Difusores:</strong> cotizar mayorista por 12; $6.35 público es referencia, no costo objetivo.</li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="store-accessories"><h2 id="store-accessories">Accesorios para el punto de venta</h2>
+      <p><strong>Atomizador:</strong> <a href="https://americanbeautysupply.net/collections/barberia-1/products/0487505">Beauty Style 300 ml</a> a $1.27, con 3 unidades visibles y coincidencia exacta pendiente. <a href="https://www.doitcenter.com.pa/productos/atomizador-de-plastico-250-mil-atmosphera-createur-cuidado-personal-116504-920jja0769">Do it Center, 250 ml con gatillo manual</a> a $1.99 como alternativa funcional.</p>
+      <p><strong>Visera abierta arriba, con banda ancha y ala plástica:</strong> la foto del 23 de agosto muestra una etiqueta «El Costo» de 2.99 y el usuario recuerda haberla visto en Titán. Precio actual, sucursal y cantidad pendientes. <a href="https://titan.com.pa/pages/contact">Contacto de Titán</a>.</p>
+      <p><a href="https://www.pixelmedia.com.pa/promocionales/gorras-sombreros/visera-carnavalera">Pixel Media, ref. 28-785</a>, modelo de colores con elástico, por cotización. <a href="https://decathlon.com.pa/collections/running/products/visera-de-running-ajustable-gris-bruma-para-hombre-y-mujer-kiprun?variant=52434705744161">Decathlon Kiprun gris</a>, alternativa deportiva a $6.99. La visera queda como opción para evaluar antes de fijar cantidad.</p>
+    </section>
+    <section class="card" aria-labelledby="sources-title"><h2 id="sources-title">Fuentes y vigencia</h2>
+      <p>Ventana solicitada: 25 nov–2 dic 2026. Consulta realizada el 2 dic. Los enlaces de Revolico son anuncios públicos; no son grupos cerrados ni comprobantes de venta.</p>
+      <details open><summary>Precios de La Habana usados</summary><ul>
+        <li><a href="https://www.revolico.com/item/alarmas-para-paneles-solares-59239532">Alarma solar — $23</a>, Centro Habana.</li>
+        <li><a href="https://www.revolico.com/item/sensores-y-sistemas-de-alarmas-hoy-tenemos-rebajas-57864043">Alarma solar — $25</a>, Plaza.</li>
+        <li><a href="https://www.revolico.com/item/peine-para-piojos-59194079">Máquina/peine antipiojos — $25</a>, Arroyo Naranjo.</li>
+        <li><a href="https://www.revolico.com/item/maquina-para-quitar-piojos-y-liendras-58885016">Máquina antipiojos — $35</a>, Centro Habana.</li>
+        <li><a href="https://www.revolico.com/item/cepillos-de-babyhair-59225793">Baby hair — 700 CUP</a>, Cerro.</li>
+        <li><a href="https://www.revolico.com/item/molde-de-silicona-para-freidora-de-aire-20-cm-58301601">Molde silicona 20 cm — $6</a>, Centro Habana.</li>
+        <li><a href="https://www.revolico.com/item/eleva-tu-ritual-diario-con-nuestra-prensa-francesa-premium-15-usd-58297740">Prensa francesa 350 ml — $15</a>, Centro Habana.</li>
+        <li><a href="https://www.revolico.com/item/olla-electrica-multifuncional-antiadherente-de-12l-300w-600w-ideal-para-ecoflow-estaciones-de-energia-58610159">Olla 1.2 L, 300–600 W — $46</a>, Plaza; referencia no confirmada como el producto pedido.</li>
+      </ul></details>
+      <details><summary>Fuentes de Panamá</summary><ul>
+        <li><a href="https://americanbeautysupply.net/collections/all/products/2300097">Difusor de silicona — $6.35</a>, 12 unidades visibles en stock al consultar.</li>
+        <li>Alarmas $10, peines 3×$18, moldes $0.50 y prensas 3×$7 proceden de datos/capturas aportados en la conversación previa; no tienen enlace público verificable.</li>
+      </ul></details>
+      <details><summary>Normativa usada para el riesgo aduanero</summary><ul>
+        <li><a href="https://www.cibercuba.com/s/gacetaoficial/resolucion-197-de-2026-de-ministerio-de-finanzas-y-precios">Resolución 197/2026</a>: tarifas para formalizar importaciones comerciales de personas naturales y pago en USD.</li>
+        <li><a href="https://www.cibercuba.com/s/gacetaoficial/decreto-ley-132-de-2026-de-consejo-de-estado">Decreto-Ley 132/2026</a>: cantidades, reiteración o naturaleza pueden motivar carácter comercial; permite optar por formalización en ciertos casos.</li>
+        <li><a href="https://www.cibercuba.com/s/gacetaoficial/resolucion-340-de-2026-de-aduana-general-de-la-republica">Resolución 340/2026</a>: reglas y valores de referencia para importaciones no comerciales.</li>
+      </ul></details>
+    </section>
+
+          </details>
+        </div>
       <div class="actions">
         <button class="btn btn-primary" id="btnCopy" type="button">Copiar resumen</button>
-        <button class="btn btn-ghost" id="btnReset" type="button">Limpiar todo</button>
+        <button class="btn btn-ghost" id="btnReset" type="button">Nuevo envío</button>
       </div>
       <p class="copy-msg" id="copyMsg" role="status"></p>
       <div id="resumenBox">
         <textarea id="resumenText" readonly aria-label="Resumen del encargo"></textarea>
       </div>
 
-      <footer>
-        <p>El costo real de cada producto incluye su parte del envío, del pago a la mensajera y de los demás gastos: por eso es mayor que el precio de compra.</p>
-        <p>La ganancia supone que revendes <strong>todo</strong> el encargo. Lo que no se venda, no entra.</p>
-      </footer>
+
+      </main>
+      <section class="card" id="history" hidden>
+        <div class="line"><h2>Mis envíos</h2><button id="new">＋ Nuevo envío</button></div>
+        <p class="hint">Cada envío se guarda en este navegador. Abre uno para continuar anotando.</p>
+        <div id="historyList"></div>
+        <details><summary>Pedidos del prototipo</summary>
+          <p class="hint">Cada botón crea una copia aparte en el historial.</p>
+          <div class="tools"><button id="reset">Pedido inicial</button><button id="demo">Simulación ficticia</button><button id="example">Ejemplo V0.4</button></div>
+        </details>
+      </section>
+      <footer><p id="saveNote" role="status"></p></footer>
     </div>
-
     <script>
-      (function () {
-        "use strict";
+    (function () {
+      "use strict";
+      const $ = id => document.getElementById(id);
+      const fmtUSD = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+      const money = v => Number.isFinite(v) ? fmtUSD.format(Math.abs(v)<1e-8?0:v) : '—';
+      const pct = n => Number.isFinite(n) ? (100*n).toFixed(2)+'%' : '—';
+      const ceilCent = v => Math.ceil(v*100-1e-8)/100;
+      const sum = xs => xs.reduce((a,b)=>a+b,0);
+      const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      function num(v) {
+        const str=String(v??'').trim().replace(',','.');
+        return /^(?:\d+\.?\d*|\.\d+)$/.test(str) && +str<=1e10 ? +str : null;
+      }
+      const count=v=>Number.isInteger(num(v)) ? num(v) : null;
+      const rowKeys=['name','type','q','u','n','p','w','sale','currency','note'];
+      const defaults={pack:'20',freight20:'110',freight10:'',inMensajera:'',delivery:'0',commission:'0',sent:'',wu:'0',aduana:'0',inOtros:'0',metodo:'auto',tasa:'',reserva:'0',venta:'0',meta:'30',sold:'80',discount:'0',simCost:'10',simRate:'30',localExtra:'0',cookerQty:'0',cookerPrice:'',jellyQty:'0',jellyPrice:''};
+      const mk=(name,q='',u='',n='',p='',note='Pendiente de cotización')=>({name,q,u,n,p,w:'',sale:'',currency:'USD',type:'venta',note});const initial=()=>({demo:false,settings:{},rows:[
+        mk('Alarma solar exterior',12,'','','','Cotizar · referencia Cuba $20–25 USD'),
+        mk('Máquina para quitar piojos',6,7,3,18,'TodoModa · captura'),
+        mk('Cepillo baby hair',24,'','','','Cotizar · confirmar modelo'),
+        mk('Atomizador capilar',12,'','','','Cotizar · confirmar tipo y capacidad'),
+        mk('Difusor de silicona',12,'','','','Cotizar · confirmar diámetro'),
+        mk('Cocina de bajo consumo','','','','','Cotizar · confirmar modelo EcoFlow y potencia'),
+        mk('Molde silicona freidora',12,.5,'','','TodoModa · captura'),
+        mk('Prensa francesa 350 ml','',3,3,7,'TodoModa · HS-57'),
+        mk('Gelatina','','','','','Gelatina de comer · confirmar cantidad')]});
+      const baseProducts = [
+  ['Alarmas solares', 12, 10, 20, 'USD', 'Precio de compra informado.'],
+  ['Peines eléctricos antipiojos', 6, 6, 20, 'USD', 'Oferta 3 por $18. Reconfirmar.'],
+  ['Atomizadores de peluquería', 12, 1.27, 3, 'USD', 'Beauty Style. Confirmar modelo y docena.'],
+  ['Difusores de silicona', 12, 2.50, 8, 'USD', 'Supuesto. Falta cotizar en Todo Moda.'],
+  ['Moldes de silicona', 12, 0.50, 5, 'USD', 'Precio de la captura. Reconfirmar.'],
+  ['Prensas francesas de 350 ml', 3, 7, 12, 'USD', 'El precio del lote se prorratea entre 3. Confirma el precio si pides otra cantidad.', 3],
+  ['Viseras abiertas', 12, 2.99, 5, 'USD', 'Precio de la etiqueta de agosto. Reconfirmar.'],
+  ['Bases Mocha, Mahogany y Ebony', 3, 4.99, 9, 'USD', 'Una por tono. Precio público por reconfirmar.'],
+  ['Rubores', 2, 1.30, 2.50, 'USD', 'Compra en La Habana. Referencia pública.'],
+  ['Iluminador', 1, 1.50, 2.50, 'USD', 'Compra en La Habana. Referencia pública.'],
+  ['Delineador marrón', 1, 0.90, 1.50, 'USD', 'Compra en La Habana. Confirmar tono.'],
+  ['Gloss', 1, 1.10, 2, 'USD', 'Compra en La Habana. Referencia pública.'],
+  ['Cepillos baby hair', 24, 650, 1000, 'CUP', 'Compra en La Habana. Confirmar existencias.'],
+  ['Paleta de sombras', 1, 1990, 3000, 'CUP', 'Compra en La Habana. Referencia pública.']
+];
 
-        var prodList = document.getElementById("prodList");
-
-        var fmtUSD = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-
-        function num(v) {
-          var n = parseFloat(String(v).replace(",", "."));
-          return isFinite(n) && n > 0 ? n : 0;
-        }
-
-        /* ---------- Filas de productos ---------- */
-        function crearFila() {
-          var row = document.createElement("div");
-          row.className = "prod-row";
-          row.innerHTML =
-            '<label class="f f-name"><span class="mobile-only">Producto</span>' +
-              '<input type="text" class="p-nombre" placeholder="Ej.: Perfume" autocomplete="off" /></label>' +
-            '<label class="f"><span class="mobile-only">Cant.</span>' +
-              '<input type="number" class="p-cant" min="0" step="1" inputmode="numeric" placeholder="1" /></label>' +
-            '<label class="f"><span class="mobile-only">Costo c/u (USD)</span>' +
-              '<input type="number" class="p-costo" min="0" step="0.01" inputmode="decimal" placeholder="0.00" /></label>' +
-            '<label class="f f-venta"><span class="mobile-only p-venta-label">Venta c/u (USD)</span>' +
-              '<input type="number" class="p-venta" min="0" step="0.01" inputmode="decimal" placeholder="0" /></label>' +
-            '<button type="button" class="btn-remove" aria-label="Quitar este producto">&times;</button>' +
-            '<p class="prod-total mono"></p>';
-          row.querySelector(".btn-remove").addEventListener("click", function () {
-            row.remove();
-            if (!prodList.children.length) prodList.appendChild(crearFila());
-            recalcular();
-          });
-          var inputs = row.querySelectorAll("input");
-          for (var i = 0; i < inputs.length; i++) inputs[i].addEventListener("input", recalcular);
-          return row;
-        }
-
-        function leerProductos() {
-          var items = [];
-          var rows = prodList.children;
-          for (var i = 0; i < rows.length; i++) {
-            var r = rows[i];
-            var nombre = r.querySelector(".p-nombre").value.trim();
-            var cant = num(r.querySelector(".p-cant").value);
-            var costo = num(r.querySelector(".p-costo").value);
-            var venta = num(r.querySelector(".p-venta").value);
-            items.push({ row: r, nombre: nombre, cant: cant, costo: costo, venta: venta });
+      function shipment(title) {
+        return {id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2), title, updated:Date.now(),
+          settings:{...defaults},rows:[],local:[],demo:false,draft:null};
+      }
+      function example(s,mode) {
+        s.demo=true;
+        if(mode==='v04'){
+          load04(s, ['60','40','40','0','80','0','1','38','','0.93','10','30',...baseProducts.flatMap(x=>x.slice(1,4))]);
+        } else {
+          s.rows=initial().rows;
+          if(mode==='demo'){
+            Object.assign(s.settings,{wu:8,inMensajera:20,freight20:45,aduana:15,inOtros:5,tasa:1000,reserva:5});
+            let q=[12,6,24,12,12,1,12,3,6],u=[5,7,.3,1.2,2,18,.5,3,4],w=[.15,.2,.025,.1,.16,1.2,.08,.3,.3],v=[20,15,1.5,5,8,0,3,8,10];s.rows.forEach((r,i)=>Object.assign(r,{q:q[i],u:u[i],w:w[i],sale:v[i],type:i===5?'personal':'venta',note:'Dato de simulación, no cotización'}));
           }
-          return items;
         }
-
-        /* ---------- Cálculo ---------- */
-        function recalcular() {
-          var envio = num(document.getElementById("inEnvio").value);
-          var mensajera = num(document.getElementById("inMensajera").value);
-          var otros = num(document.getElementById("inOtros").value);
-          var items = leerProductos();
-
-          var costoMercancia = 0, unidades = 0, ingresoUSD = 0;
-          items.forEach(function (it) {
-            costoMercancia += it.cant * it.costo;
-            unidades += it.cant;
-            ingresoUSD += it.cant * it.venta;
-            var tot = it.row.querySelector(".prod-total");
-            if (it.cant > 0 && it.costo > 0) {
-              tot.innerHTML = "Compra: <b>" + fmtUSD.format(it.cant * it.costo) + "</b> en total";
-            } else { tot.textContent = ""; }
-          });
-
-          var gastosExtra = envio + mensajera + otros;
-          var costoTotalUSD = costoMercancia + gastosExtra;
-
-          var gananciaUSD = ingresoUSD - costoTotalUSD;
-          var hayDatos = costoTotalUSD > 0 || ingresoUSD > 0;
-
-          /* Veredicto */
-          var verdict = document.getElementById("verdict");
-          var vBig = document.getElementById("vBig");
-          var vSub = document.getElementById("vSub");
-          verdict.className = "verdict " + (!hayDatos ? "idle" : gananciaUSD > 0.004 ? "good" : gananciaUSD < -0.004 ? "bad" : "idle");
-          if (!hayDatos) {
-            vBig.textContent = "Completa los datos";
-            vSub.textContent = "Agrega al menos un producto con su costo y su precio de venta.";
-          } else if (gananciaUSD > 0.004) {
-            var margen = costoTotalUSD > 0 ? (gananciaUSD / costoTotalUSD) * 100 : 0;
-            vBig.textContent = "Te queda " + fmtUSD.format(gananciaUSD);
-            vSub.textContent = "Es tu ganancia si revendes todo: un " + margen.toFixed(0) + "% por encima de lo que pusiste.";
-          } else if (gananciaUSD < -0.004) {
-            vBig.textContent = "Pierdes " + fmtUSD.format(Math.abs(gananciaUSD));
-            vSub.textContent = "Quedas por debajo del costo. Sube el precio de venta o baja los gastos.";
-          } else {
-            vBig.textContent = "Sales tablas";
-            vSub.textContent = "Revendiendo todo recuperas justo lo que pusiste, sin ganar nada.";
-          }
-
-          /* Tarjetas */
-          document.getElementById("stCostoUsd").textContent = fmtUSD.format(costoTotalUSD);
-          document.getElementById("stIngresoUsd").textContent = fmtUSD.format(ingresoUSD);
-          document.getElementById("stMinUsd").textContent = fmtUSD.format(costoTotalUSD);
-          document.getElementById("stMinUnidad").textContent = unidades > 0
-            ? fmtUSD.format(costoTotalUSD / unidades) + " por unidad (" + unidades + " en total)"
-            : "— por unidad";
-
-          /* Barras */
-          function barra(idBar, idVal, valor) {
-            var pct = costoTotalUSD > 0 ? (valor / costoTotalUSD) * 100 : 0;
-            document.getElementById(idBar).style.width = pct.toFixed(1) + "%";
-            document.getElementById(idVal).textContent = fmtUSD.format(valor) + " · " + pct.toFixed(0) + "%";
-          }
-          barra("barMerc", "barMercVal", costoMercancia);
-          barra("barEnv", "barEnvVal", envio);
-          barra("barMen", "barMenVal", mensajera);
-          barra("barOtr", "barOtrVal", otros);
-
-          /* Detalle por producto: reparte envío + mensajera + otros según el valor de compra */
-          var tbody = document.getElementById("tbodyDetalle");
-          var tabla = document.getElementById("tablaDetalle");
-          var vacio = document.getElementById("detalleVacio");
-          tbody.innerHTML = "";
-          var conDatos = items.filter(function (it) { return it.cant > 0 && (it.costo > 0 || it.venta > 0); });
-          if (!conDatos.length) {
-            tabla.style.display = "none";
-            vacio.style.display = "";
-          } else {
-            tabla.style.display = "";
-            vacio.style.display = "none";
-            conDatos.forEach(function (it, idx) {
-              var parte = costoMercancia > 0 ? (it.cant * it.costo / costoMercancia) * gastosExtra : (unidades > 0 ? gastosExtra / conDatos.length : 0);
-              var costoRealUnitUSD = it.cant > 0 ? (it.cant * it.costo + parte) / it.cant : 0;
-              var ventaUnitUSD = it.venta;
-              var ganUnitUSD = ventaUnitUSD - costoRealUnitUSD;
-              var ganTotUSD = ganUnitUSD * it.cant;
-              var nombreTxt = it.nombre || ("Producto " + (idx + 1));
-              function celda(txt, clase) {
-                return '<td class="num ' + (clase || "") + '">' + txt + "</td>";
-              }
-              var tr = document.createElement("tr");
-              tr.innerHTML =
-                '<td class="td-name">' + nombreTxt.replace(/</g, "&lt;") + ' <span style="color:var(--ink-soft); font-weight:400;">× ' + it.cant + "</span></td>" +
-                celdaCon("Costo real c/u", fmtUSD.format(costoRealUnitUSD)) +
-                celdaCon("Venta c/u", fmtUSD.format(ventaUnitUSD)) +
-                celdaCon("Ganancia c/u", (ganUnitUSD >= 0 ? "+" : "−") + fmtUSD.format(Math.abs(ganUnitUSD)).slice(0), ganUnitUSD >= 0 ? "pos" : "neg") +
-                celdaCon("Ganancia total", (ganTotUSD >= 0 ? "+" : "−") + fmtUSD.format(Math.abs(ganTotUSD)), ganTotUSD >= 0 ? "pos" : "neg");
-              tbody.appendChild(tr);
-              function celdaCon(th, txt, clase) {
-                return '<td class="num ' + (clase || "") + '" data-th="' + th + '">' + txt + "</td>";
-              }
-            });
-          }
-
-          return {
-            envio: envio, mensajera: mensajera, otros: otros,
-            costoMercancia: costoMercancia, costoTotalUSD: costoTotalUSD,
-            ingresoUSD: ingresoUSD,
-            gananciaUSD: gananciaUSD,
-            unidades: unidades, items: items, hayDatos: hayDatos
-          };
-        }
-
-        /* ---------- Acciones ---------- */
-        document.getElementById("btnAdd").addEventListener("click", function () {
-          var fila = crearFila();
-          prodList.appendChild(fila);
-          fila.querySelector(".p-nombre").focus();
-          recalcular();
+      }
+      function load04(s,values){
+        ['freight20','inMensajera','inOtros','localExtra','sold','discount','cookerQty','cookerPrice','jellyQty','jellyPrice','simCost','simRate'].forEach((key,i)=>s.settings[key]=values[i]);
+        baseProducts.forEach(([name,,, ,currency,note,pack],i)=>{
+          const [qty,price,sale]=values.slice(12+3*i,15+3*i);
+          if(i<8) s.rows.push({...mk(name,qty,pack?'':price,pack||'',pack?price:'',note),sale});
+          else s.local.push({name,q:qty,u:price,sale,currency,note});
         });
-        ["inEnvio", "inMensajera", "inOtros"].forEach(function (id) {
-          document.getElementById(id).addEventListener("input", recalcular);
-        });
-
-        document.getElementById("btnReset").addEventListener("click", function () {
-          prodList.innerHTML = "";
-          prodList.appendChild(crearFila());
-          ["inEnvio", "inMensajera", "inOtros"].forEach(function (id) { document.getElementById(id).value = ""; });
-          document.getElementById("copyMsg").textContent = "";
-          document.getElementById("resumenBox").style.display = "none";
-          recalcular();
-        });
-
-        document.getElementById("btnCopy").addEventListener("click", function () {
-          var r = recalcular();
-          var lineas = [];
-          lineas.push("RESUMEN DEL ENCARGO");
-          lineas.push("-------------------");
-          r.items.forEach(function (it) {
-            if (it.cant > 0 && (it.costo > 0 || it.venta > 0)) {
-              lineas.push("• " + (it.nombre || "Producto") + " × " + it.cant +
-                " — compra " + fmtUSD.format(it.costo) + " c/u, venta " +
-                fmtUSD.format(it.venta) + " c/u");
-            }
-          });
-          lineas.push("");
-          lineas.push("Mercancía: " + fmtUSD.format(r.costoMercancia));
-          lineas.push("Envío de la agencia: " + fmtUSD.format(r.envio));
-          lineas.push("Pago a la mensajera: " + fmtUSD.format(r.mensajera));
-          if (r.otros > 0) lineas.push("Otros gastos: " + fmtUSD.format(r.otros));
-          lineas.push("COSTO TOTAL: " + fmtUSD.format(r.costoTotalUSD));
-          lineas.push("Si revendo todo: " + fmtUSD.format(r.ingresoUSD));
-          if (r.gananciaUSD >= 0) {
-            lineas.push("GANANCIA: " + fmtUSD.format(r.gananciaUSD));
-          } else {
-            lineas.push("PÉRDIDA: " + fmtUSD.format(Math.abs(r.gananciaUSD)));
+      }
+      // Copiar datos antiguos solo al iniciar un historial nuevo. Las claves anteriores nunca se escriben.
+      function restore(get){
+        const raw=get(storageKey);
+        if(raw){
+          const db=JSON.parse(raw);
+          if(!db.entries?.find(e=>e.id===db.active)) throw Error('Formato desconocido');
+          return db;
+        }
+        const entries=[];
+        const previous=JSON.parse(get('envios-panama-prototipo-v01')||'null');
+        if(previous?.settings && Array.isArray(previous.rows)){
+          const {mano,flete,otros,...settings}=previous.settings;
+          const old=shipment('Pedido recuperado · V0.1');
+          Object.assign(old.settings,settings,{inMensajera:mano,freight20:flete,inOtros:otros});
+          old.rows=previous.rows;old.demo=!!previous.demo;entries.push(old);
+        }
+        const v4=JSON.parse(get('envios-panama-prototipo-v04')||'null');
+        if(Array.isArray(v4)&&v4.length===12+3*baseProducts.length){
+          const old=shipment('Pedido recuperado · V0.4');
+          load04(old,v4);entries.push(old);
+        }
+        if(!entries.length) entries.push(shipment('Envío 1'));
+        return {entries,active:entries[0].id};
+      }
+      function purchase(r) {
+        const q=count(r.q),u=num(r.u),n=count(r.n),p=num(r.p);
+        if(q===0)return 0;
+        if(q===null || (r.u!==''&&u===null))return null;
+        if(r.n===''&&r.p==='')return u===null?null:q*u;
+        if(!n||p===null||(!Number.isFinite(u)&&q%n))return null;
+        if(u!==null&&n*u<=p)return q*u;
+        return Math.floor(q/n)*p+(q%n)*(u??0);
+      }
+      // El mismo cálculo alimenta el formulario, Inicio, la tabla, el historial y la exportación.
+      function calculate(s,rows=s.rows){
+        const a=s.settings, f=k=>num(a[k]);
+        const freight=f('freight'+a.pack), helper=f('inMensajera'), commission=f('commission'),sent=f('sent');
+        const transfer=commission===0?0:commission!==null&&commission<=100&&sent>0?Math.round(sent*commission+1e-8)/100:null;
+        const charges={agencia:freight,gestora:helper,'entrega en Cuba':f('delivery'),'comisión o dinero enviado':transfer,
+          'comisión fija':f('wu'),aduana:f('aduana'),'otros gastos':f('inOtros')};
+        const missing=Object.keys(charges).filter(k=>charges[k]===null);
+        const fees=missing.length?null:sum(Object.values(charges));
+        const products=rows.map(r=>({r,q:count(r.q),w:num(r.w),buy:purchase(r),land:null,profit:null,margin:null,target:null,min:null}));
+        const active=products.filter(x=>x.q!==0), business=active.filter(x=>x.r.type==='venta');
+        const known=sum(active.map(x=>x.buy??0)), complete=active.every(x=>x.buy!==null);
+        const kg=active.length&&active.every(x=>x.w>0&&x.q>0)?sum(active.map(x=>x.w*x.q)):null;
+        const overweight=sum(active.map(x=>(x.w||0)*(x.q||0)))>+a.pack+1e-9;
+        const byWeight=a.metodo==='peso'||(a.metodo==='auto'&&kg!==null);
+        const invalidKg=active.some(x=>x.r.w!==''&&!(x.w>0));
+        const weightNeeded=byWeight&&freight>0&&!kg;
+        const total=active.length&&complete&&fees!==null&&!overweight ? known+fees:null;
+        const allocated=total!==null&&!invalidKg&&!weightNeeded&&(known>0||fees===0||(byWeight&&fees===freight));
+        const reserve=f('reserva'),selling=f('venta'),goal=f('meta'),rate=f('tasa');
+        const valid=reserve!==null&&selling!==null&&selling<100;
+        const targetOK=valid&&goal!==null&&goal+selling<100;
+        let needRate=false, needPrice=false;
+        for(const x of active){
+          const {r,q,buy,w}=x;
+          const sale=num(r.sale), cup=r.currency==='CUP';
+          x.price=cup?(rate>0&&sale!==null?sale/rate:null):sale;
+          if(r.type==='venta'){
+            if(cup&&!rate)needRate=true;
+            if(sale===null)needPrice=true;
           }
-          var texto = lineas.join("\n");
+          if(!allocated)continue;
+          const share=known?buy/known:0;
+          x.freight=freight===0?0:freight*(byWeight?w*q/kg:share);
+          x.other=(fees-freight)*share;
+          x.land=(buy+x.freight+x.other)/q;
+          if(r.type!=='venta'||!valid)continue;
+          x.base=x.land*(1+reserve/100);
+          x.min=x.base/(1-selling/100);
+          if(targetOK)x.target=x.base/(1-(selling+goal)/100);
+          if(x.price!==null){
+            x.profit=x.price*(1-selling/100)-x.base;
+            x.margin=x.price>0?x.profit/x.price:null;
+          }
+        }
+        const commercial=allocated?sum(business.map(x=>x.land*x.q)):null;
+        const personal=allocated?total-commercial:null;
+        const sales=business.length&&!needRate&&!needPrice&&business.every(x=>x.q!==null)?sum(business.map(x=>x.price*x.q)):null;
+        const profit=sales!==null&&allocated&&valid?sum(business.map(x=>x.profit*x.q)):null;
+        const margin=sales>0&&profit!==null?profit/sales:null;
+        const issues=[];
+        if(!complete)issues.push('Revisa cantidades, precios de compra y ofertas.');
+        if(missing.length)issues.push('Falta confirmar '+missing.join(', ')+'.');
+        if(overweight)issues.push('El peso supera los '+a.pack+' kg. Revisa el paquete.');
+        if(invalidKg||weightNeeded)issues.push('Completa el peso por unidad o revisa el reparto en Análisis.');
+        if(active.length&&total!==null&&!allocated&&!invalidKg&&!weightNeeded)issues.push('Falta valor de compra para repartir los gastos.');
+        if(!targetOK)issues.push('Revisa la reserva y los porcentajes. Margen y gasto de venta deben sumar menos de 100%.');
+        if(needRate)issues.push('Indica los CUP por USD.');
+        if(needPrice)issues.push('Faltan precios de venta.');
+        if(active.length&&!business.length)issues.push('Solo hay artículos personales.');
+        return {products,active,business,known,complete,fees,charges,freight,helper,transfer,kg,byWeight,total,commercial,personal,sales,profit,margin,issues,rate,goal,selling,reserve};
+      }
+      function scenario(c,a){
+        const sold=num(a.sold),discount=num(a.discount);
+        if(c.profit===null||sold===null||sold>100||discount===null||discount>100)return null;
+        const gross=c.sales*(1-discount/100), net=gross*(1-c.selling/100), cost=c.commercial*(1+c.reserve/100);
+        return {receipts:gross*sold/100,balance:net*sold/100-cost,threshold:cost===0?0:net>0?cost/net:Infinity};
+      }
+      function suggested(x,c,mode) {
+        if(!x||x.min===null||c.goal===null||c.goal>=100)return null;
+        const factor=x.r.currency==='CUP'?c.rate:1;
+        if(!factor)return null;
+        const value=mode==='markup'?x.min*(1+c.goal/100):x.target;
+        return value===null?null:ceilCent(value*factor);
+      }
+      const storageKey='encargos.panama.historial.v1';
+      let db,current,blocked=false;
+      function warn(message){$('warning').hidden=false;$('warning').textContent=message}
+      try{db=restore(k=>localStorage.getItem(k))}catch{
+        db=restore(()=>null);blocked=true;
+        warn('No se pudo leer el historial. Los datos previos quedan intactos. Esta sesión es temporal.');
+      }
+      function save(touch=true){
+        if(touch)current.updated=Date.now();
+        if(blocked)return;
+        try{
+          localStorage.setItem(storageKey,JSON.stringify(db));
+          $('saveNote').textContent='Guardado en este navegador · '+new Date(current.updated).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+          $('warning').hidden=true;
+        }catch{
+          $('saveNote').textContent='';
+          warn('No se guardaron los últimos cambios. Exporta el CSV antes de cerrar.');
+        }
+      }
+      window.addEventListener('storage',e=>{
+        if(e.key===storageKey){
+          blocked=true;
+          $('saveNote').textContent='';
+          warn('Otra pestaña cambió el historial. Recarga para continuar. Los nuevos cambios en esta pestaña son temporales.');
+        }
+      });
+      const text=(id,t)=>$(id).textContent=t;
+      const price=(v,currency)=>!Number.isFinite(v)?'—':currency==='CUP'?v.toFixed(2)+' CUP':money(v);
+      const tone=v=>v===null?'':v< -1e-8?'neg':'pos';
+      function setView(view){
+        document.body.classList.toggle('analysis',view==='analysis');
+        $('shipment').hidden=view==='history'; $('history').hidden=view!=='history';
+        document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+        showRate();if(view==='history')showHistory();
+        window.scrollTo(0,0);
+      }
+      function showHistory(){
+        $('historyList').innerHTML=[...db.entries].sort((a,b)=>b.updated-a.updated).map(s=>{
+          const c=calculate(s);
+          return '<div class="item"><div class="line"><strong>'+esc(s.title)+'</strong><button data-open="'+esc(s.id)+'">Reabrir</button></div>'+
+            '<small>'+new Date(s.updated).toLocaleString('es')+(s===current?' · Actual':'')+(s.demo?' · Ejemplo':'')+(s.draft?' · Con borrador':'')+'</small>'+
+            '<p>'+c.active.length+' artículos · Inversión '+money(c.total)+' · Ganancia '+money(c.profit)+'</p></div>';
+        }).join('');
+      }
+      function openShipment(s){
+        current=s;db.active=s.id;
+        for(const k in defaults)if($(k))$(k).value=s.settings[k];
+        $('inEnvio').value=s.settings['freight'+s.settings.pack];
+        drawRows();drawLocal();loadDraft();render();setView('home');save(false);
+      }
+      function create(mode){
+        const s=shipment('Envío '+(db.entries.length+1));
+        if(mode){s.title={initial:'Pedido inicial',demo:'Simulación ficticia',v04:'Ejemplo V0.4'}[mode]+' · '+(db.entries.length+1);example(s,mode)}
+        db.entries.push(s);openShipment(s);
+        if(mode)setView('analysis');
+      }
+      document.querySelector('nav').onclick=e=>{if(e.target.dataset.view)setView(e.target.dataset.view)};
+      $('historyList').onclick=e=>{if(e.target.dataset.open)openShipment(db.entries.find(s=>s.id===e.target.dataset.open))};
+      $('new').onclick=$('btnReset').onclick=()=>create();
+      $('demo').onclick=()=>create('demo');$('reset').onclick=()=>create('initial');$('example').onclick=()=>create('v04');
+      $('rename').onclick=()=>{
+        const name=prompt('Nombre del envío',current.title);
+        if(name?.trim()){current.title=name.trim().slice(0,75);render();save()}
+      };
+      const labels={name:'Producto',type:'Destino',q:'Cantidad',u:'Compra por unidad',n:'Unidades por oferta',p:'Costo de oferta',w:'Peso por unidad',sale:'Venta por unidad',currency:'Moneda',note:'Fuente o nota'};
+      function field(r,k,i){
+        const tag=' data-k="'+k+'" aria-label="'+labels[k]+' · fila '+(i+1)+'"';
+        if(k==='type'||k==='currency'){
+          const opts=k==='type'?[['venta','Venta'],['personal','Personal']]:[['USD','USD'],['CUP','CUP']];
+          return '<select'+tag+'>'+opts.map(([v,l])=>'<option value="'+v+'"'+(v===r[k]?' selected':'')+'>'+l+'</option>').join('')+'</select>';
+        }
+        const mode=['name','note'].includes(k)?'text':['q','n'].includes(k)?'numeric':'decimal';
+        return '<input type="text" inputmode="'+mode+'" value="'+esc(r[k])+'" placeholder="'+(k==='note'?'Fuente':'—')+'"'+tag+'>';
+      }
+      function controls(i){
+        return '<button data-edit="'+i+'">Editar</button><button class="danger" data-del="'+i+'">Quitar</button>';
+      }
+      function drawRows(){
+        $('rows').innerHTML=current.rows.map((r,i)=>'<tr data-i="'+i+'"><td>'+field(r,'name',i)+field(r,'note',i)+'</td>'+
+          rowKeys.slice(1,-1).map(k=>'<td>'+field(r,k,i)+'</td>').join('')+
+          ['buy','land','target','profit','margin'].map(k=>'<td data-out="'+k+'"></td>').join('')+'<td>'+controls(i)+'</td></tr>').join('');
+      }
+      function changed(){render();save()}
+      $('rows').oninput=e=>{
+        const k=e.target.dataset.k;if(!k)return;
+        const i=+e.target.closest('tr').dataset.i;
+        current.rows[i][k]=e.target.value;
+        if(current.draft?.index===i){current.draft.r[k]=e.target.value;$(k).value=e.target.value}
+        changed();
+      };
+      function itemAction(e){
+        const {edit,del}=e.target.dataset;
+        if(edit!==undefined)return startDraft(+edit);
+        if(del===undefined)return;
+        const i=+del;
+        if(!confirm('¿Quitar «'+(current.rows[i].name||'este artículo')+'» del envío?'))return;
+        current.rows.splice(i,1);
+        if(current.draft?.index===i)current.draft=null;
+        else if(current.draft?.index>i)current.draft.index--;
+        drawRows();loadDraft();changed();
+      }
+      $('rows').onclick=$('prodList').onclick=itemAction;
+      function startDraft(index=-1){
+        if(current.draft&&current.draft.index!==index&&!confirm('¿Descartar el artículo que estás editando?'))return;
+        if(!current.draft||current.draft.index!==index)current.draft={index,r:index<0?mk('',1,'','','',''):{...current.rows[index]}};
+        loadDraft();changed();$('name').focus();$('editor').scrollIntoView();
+      }
+      $('add').onclick=$('btnAdd').onclick=()=>startDraft();
+      function loadDraft(){
+        const d=current.draft;
+        $('editor').hidden=!d;$('add').hidden=!!d;$('suggestions').hidden=true;
+        text('formError','');
+        if(!d)return;
+        text('editorTitle',d.index<0?'Anotar artículo':'Editar artículo');
+        text('submit',d.index<0?'Guardar artículo':'Guardar cambios');
+        for(const k of rowKeys)$(k).value=d.r[k]??'';
+        $('more').open=d.r.type==='personal'||!!(d.r.w||d.r.n||d.r.p);
+      }
+      function preview(){
+        const d=current.draft;
+        if(!d)return;
+        const list=current.rows.slice(),i=d.index<0?list.length:d.index;
+        list[i]=d.r;
+        const c=calculate(current,list),x=c.products[i],r=d.r,personal=r.type==='personal';
+        $('suggest').hidden=$('coinField').hidden=$('saleField').hidden=personal;
+        const needs=c.issues.filter(v=>v!=='Faltan precios de venta.'&&v!=='Solo hay artículos personales.');
+        $('draftPrice').innerHTML='Puesta en Cuba <b>'+money(x.land)+'</b>'+(personal?' · Uso personal':' · Te queda <b class="'+tone(x.profit)+'">'+money(x.profit)+'</b> por pieza')+
+          (needs.length?'<p class="hint">'+esc(needs.join(' '))+'</p>':'')+
+          (x.land!==null&&c.active.length>1&&!c.byWeight?'<p class="hint">Flete estimado por valor de compra.</p>':'');
+        const markup=suggested(x,c,'markup'),margin=suggested(x,c,'margin');
+        const choose=(v,label)=>'<button type="button" data-price="'+v+'">'+label+' · '+price(v,r.currency)+'</button>';
+        $('suggestions').innerHTML=personal?'':margin===null||markup===null?'<p class="hint">Completa la compra y los gastos. Si vendes en CUP, indica la tasa de cambio.</p>':
+          '<div class="tools">'+choose(markup,'Sumar '+c.goal+'% al costo')+choose(margin,'Ganar '+c.goal+'% de lo que cobro')+'</div>'+
+          '<small>La primera opción suma el porcentaje al costo para recuperar la inversión. La segunda deja ese porcentaje de lo que cobras como ganancia.'+
+          (c.reserve||c.selling?' Ambas cubren la reserva y el gasto de venta.':'')+' Al elegir, el precio queda fijo. Puedes cambiarlo.</small>';
+      }
+      $('suggest').onclick=()=>{$('suggestions').hidden=!$('suggestions').hidden;preview()};
+      $('suggestions').onclick=e=>{
+        if(e.target.dataset.price!==undefined){
+          $('sale').value=current.draft.r.sale=e.target.dataset.price;
+          $('suggestions').hidden=true;changed();
+        }
+      };
+      $('editor').oninput=e=>{const k=e.target.id;if(rowKeys.includes(k)){current.draft.r[k]=e.target.value;text('formError','');preview();showRate();save()}};
+      $('showCosts').onclick=()=>$('expenses').scrollIntoView();
+      $('cancel').onclick=()=>{current.draft=null;loadDraft();changed()};
+      $('editor').onsubmit=e=>{
+        e.preventDefault();
+        const {r,index}=current.draft;
+        let error='';
+        if(!r.name.trim())error='Escribe el producto.';
+        else if(!count(r.q))error='La cantidad debe ser un número entero mayor que cero.';
+        else if(purchase(r)===null)error='Revisa el costo y la oferta. Las unidades sueltas necesitan precio.';
+        else if(r.w!==''&&!(num(r.w)>0))error='Revisa el peso en kg.';
+        else if(r.type==='venta'&&r.sale!==''&&num(r.sale)===null)error='Revisa el precio de venta.';
+        if(error){text('formError',error);return}
+        if(index<0)current.rows.push(r);else current.rows[index]=r;
+        current.draft=null;loadDraft();drawRows();changed();window.scrollTo(0,0);
+      };
+      function showRate(){
+        $('rateField').hidden=!document.body.classList.contains('analysis')&&!current.rows.some(r=>r.currency==='CUP')&&current.draft?.r.currency!=='CUP';
+      }
+      for(const k of [...Object.keys(defaults),'inEnvio']){
+        if(!$(k))continue;
+        $(k).oninput=e=>{
+          const a=current.settings;
+          a[k==='inEnvio'?'freight'+a.pack:k]=e.target.value;
+          if(k==='pack')$('inEnvio').value=a['freight'+a.pack];
+          changed();
+        };
+      }
+      function render(){
+        const c=calculate(current),a=current.settings;
+        text('title',current.title);$('demoNote').hidden=!current.demo;
+        text('vBig',c.active.length?money(c.profit):'Sin artículos');$('vBig').classList.toggle('loss',c.profit<0);
+        text('merc',money(c.known)+(c.complete?'':'*'));text('stCostoUsd',money(c.total));text('stIngresoUsd',money(c.sales));
+        document.querySelector('.figures').classList.toggle('long',[c.known,c.total,c.sales].some(v=>money(v).length>9||(window.innerWidth<365&&money(v).length>7)));
+        const msg=c.issues.slice();
+        if(!c.active.length)msg.unshift('Anota tu primer artículo para calcular el envío.');
+        if(c.margin!==null)msg.unshift('Margen '+pct(c.margin)+' sobre las ventas.');
+        if(c.personal>0)msg.push(money(c.personal)+' de uso personal fuera de la ganancia.');
+        if(c.reserve||c.selling)msg.push('Reserva '+a.reserva+'% · Gasto de venta '+a.venta+'%.');
+        if(current.local.length)msg.push('Compras locales aparte en Análisis.');
+        text('vSub',msg.join(' '));text('feeTotal',money(c.fees));
+        $('sentField').hidden=num(a.commission)===0;showRate();
+        text('feeNote', [num(a.commission)!==0?'Comisión sobre el dinero enviado sin incluir el cargo · '+money(c.transfer):'',
+          num(a.wu)||num(a.inOtros)||num(a.aduana)?'Incluye gastos adicionales de Análisis.':''].filter(Boolean).join(' '));
+        text('methodNote',!c.active.length?'':(c.byWeight?'Flete por peso.':'Flete estimado por valor de compra.')+' Los importes por pieza se redondean al mostrarlos.'+(c.kg?' Peso anotado '+c.kg.toFixed(2)+' kg.':''));
+        $('listSection').hidden=!current.rows.length;
+        const quantity=sum(c.active.map(x=>x.q||0));
+        text('units',c.active.every(x=>x.q!==null)?quantity+(quantity===1?' unidad':' unidades'):'Cantidad pendiente');
+        $('prodList').innerHTML=c.products.map((x,i)=>{
+          const r=x.r;
+          const parts=x.land===null?'':'<p class="costParts">Compra '+money(x.buy/x.q)+' + flete '+money(x.freight/x.q)+' + otros '+money(x.other/x.q)+'</p>';
+          return '<div class="item"><div class="line"><strong>'+esc(r.name||'Sin nombre')+' × '+(x.q??'—')+'</strong><b>'+money(x.buy)+'</b></div>'+
+            '<p>Puesta en Cuba <b>'+money(x.land)+'</b> por pieza</p>'+parts+
+            (r.type==='personal'?'<small>Uso personal</small>':'<p>Venta '+price(num(r.sale),r.currency)+' · Te queda <b class="'+tone(x.profit)+'">'+money(x.profit)+'</b> c/u</p>')+
+            '<div class="tools">'+controls(i)+'</div></div>';
+        }).join('');
+        c.products.forEach((x,i)=>{
+          const tr=$('rows').rows[i];
+          for(const k of ['buy','land','target','profit','margin']){
+            const el=tr.querySelector('[data-out="'+k+'"]');
+            el.textContent=k==='margin'?pct(x[k]):money(k==='target'&&x[k]!==null?ceilCent(x[k]):x[k]);
+            if(k==='profit'||k==='margin')el.className=tone(x[k]);
+          }
+        });
+        text('dataNote',c.issues.join(' ')||'Una cantidad de 0 excluye el producto. El guion indica un dato pendiente o que no aplica.');
+        const summary=[['Compra conocida',money(c.known)],['Inversión total',money(c.total)],['Inversión comercial',money(c.commercial)],['Uso personal',money(c.personal)],['Ventas previstas',money(c.sales)],['Ganancia',money(c.profit)],['Margen',pct(c.margin)],['Peso total',c.kg?c.kg.toFixed(2)+' kg':'—']];
+        $('recap').innerHTML=summary.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
+        const costoTotalUSD=c.total;
+        function barra(idBar,idVal,valor){
+          const percent=costoTotalUSD>0&&valor!==null?valor/costoTotalUSD*100:0;
+          $(idBar).style.width=percent.toFixed(1)+'%';
+          text(idVal,money(valor)+(costoTotalUSD>0?' · '+percent.toFixed(0)+'%':''));
+        }
+        barra('barMerc','barMercVal',c.known);barra('barEnv','barEnvVal',c.freight);barra('barMen','barMenVal',c.helper);
+        barra('barOtr','barOtrVal',c.fees===null?null:c.fees-c.freight-c.helper);
+        $('priceRows').innerHTML=c.business.map(x=>{
+          const cur=x.r.currency, factor=cur==='USD'?1:c.rate;
+          const min=factor&&x.min!==null?ceilCent(x.min*factor):null;
+          return '<tr><td class="td-name">'+esc(x.r.name)+'</td><td data-th="Para recuperar" class="num">'+price(min,cur)+'</td><td data-th="Con margen" class="num">'+price(suggested(x,c,'margin'),cur)+'</td><td data-th="Ganancia total" class="num">'+money(x.profit===null?null:x.profit*x.q)+'</td></tr>';
+        }).join('');
+        const z=scenario(c,a);
+        text('scenarioResult',z?'Cobros '+money(z.receipts)+' · Saldo '+money(z.balance)+' · '+(z.threshold>1?'No se recupera la inversión con esa rebaja.':'Necesitas vender el '+pct(z.threshold)+' para recuperar la inversión.'):'Completa los precios y los gastos. Usa porcentajes entre 0 y 100.');
+        renderSimulator();renderLocal();preview();
+        $('resumenBox').style.display='none';text('copyMsg','');
+      }
+      function renderSimulator(){
+        const cost=num($('simCost').value), rate=num($('simRate').value);
+        document.querySelectorAll('.rateLabel').forEach(el=>el.textContent=rate??'—');
+        const ok=cost>0&&rate!==null&&rate<100;
+        const mp=ok?ceilCent(cost*(1+rate/100)):null, gp=ok?ceilCent(cost/(1-rate/100)):null;
+        text('markupPrice',money(mp));text('markupProfit',money(ok?mp-cost:null));text('markupMargin',pct(ok?(mp-cost)/mp:null));
+        text('marginPrice',money(gp));text('marginProfit',money(ok?gp-cost:null));text('marginMarkup',pct(ok?(gp-cost)/cost:null));
+      }
+      document.querySelectorAll('[data-scenario]').forEach(button=>button.onclick=()=>{
+        const [sold,discount]=button.dataset.scenario.split(',');
+        $('sold').value=current.settings.sold=sold;$('discount').value=current.settings.discount=discount;changed();
+      });
+      function drawLocal(){
+        $('localRows').innerHTML=current.local.map((r,i)=>'<tr data-i="'+i+'"><td>'+esc(r.name)+' · '+esc(r.currency)+'</td>'+
+          ['q','u','sale'].map(k=>'<td>'+field(r,k,i)+'</td>').join('')+'</tr>').join('');
+      }
+      $('localRows').oninput=e=>{
+        current.local[e.target.closest('tr').dataset.i][e.target.dataset.k]=e.target.value;changed();
+      };
+      $('localAdd').onclick=()=>{
+        const name=prompt('Artículo comprado en Cuba');
+        if(!name?.trim())return;
+        current.local.push({name:name.trim(),currency:$('localCoin').value,q:1,u:'',sale:''});drawLocal();changed();
+      };
+      function renderLocal(){
+        const a=current.settings;
+        function subtotal(q,u){return count(q)===0?0:count(q)&&num(u)!==null?count(q)*num(u):null}
+        const personal=[subtotal(a.cookerQty,a.cookerPrice),subtotal(a.jellyQty,a.jellyPrice)];
+        text('personalTotal','Total personal fuera del paquete · '+money(personal.includes(null)?null:sum(personal)));
+        const results=['USD','CUP'].map(cur=>{
+          const rr=current.local.filter(r=>r.currency===cur&&count(r.q)!==0);
+          const costs=rr.map(r=>subtotal(r.q,r.u)),sales=rr.map(r=>subtotal(r.q,r.sale));
+          const extra=cur==='CUP'?num(a.localExtra):0;
+          const inv=costs.includes(null)||extra===null?null:sum(costs)+extra;
+          const rev=sales.includes(null)?null:sum(sales);
+          return cur+' · Inversión '+price(inv,cur)+' · Venta '+price(rev,cur)+' · Ganancia '+price(inv===null||rev===null?null:rev-inv,cur);
+        });
+        text('localTotals',results.join(' / '));
+      }
+      $('export').onclick=()=>{
+        const c=calculate(current);
+        const lines=[['Envío',current.title],['Ejemplo',current.demo?'Sí':'No'],...Object.entries(current.settings),[],
+          ['Producto','Destino','Cantidad','USD unidad','Unidades oferta','USD oferta','kg/u','Venta/u','Moneda','Compra USD','Costo real/u USD','Precio objetivo/u USD','Ganancia/u USD','Margen','Fuente'],
+          ...c.products.map(({r,buy,land,target,profit,margin})=>[r.name,r.type,r.q,r.u,r.n,r.p,r.w,r.sale,r.currency,buy,land,target===null?null:ceilCent(target),profit,pct(margin),r.note]),
+          [],['Compras locales','Moneda','Cantidad','Compra','Venta'],...current.local.map(r=>[r.name,r.currency,r.q,r.u,r.sale])];
+        function quote(value){
+          const raw=String(value??'');
+          return '"'+(typeof value==='string'&&/^\s*[=+@-]/.test(raw)?"'":'')+raw.replace(/"/g,'""')+'"';
+        }
+        const csv='\uFEFF'+lines.map(line=>line.map(quote).join(',')).join('\r\n');
+        const link=document.createElement('a');
+        link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+        link.download='envio-panama.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+      };
+      $('btnCopy').addEventListener('click',function(){
+        const c=calculate(current);
+        const lineas=[current.title+(current.demo?' · EJEMPLO':''),'Paquete '+current.settings.pack+' kg · USD',
+          ...c.active.map(x=>'• '+x.r.name+' × '+(x.q??'—')+' · Compra '+money(x.buy)+' · Costo c/u '+money(x.land)+(x.r.type==='personal'?' · Personal':' · Venta c/u '+price(num(x.r.sale),x.r.currency)+' · Ganancia c/u '+money(x.profit))),
+          'Compra conocida '+money(c.known),'Agencia '+money(c.freight),'Gestora '+money(c.helper),'Entrega '+money(c.charges['entrega en Cuba']),
+          'Comisión '+money(c.transfer),'Gastos totales '+money(c.fees),'Inversión '+money(c.total),'Ventas '+money(c.sales),'Ganancia estimada '+money(c.profit),'Margen '+pct(c.margin),...c.issues];
+        const texto=lineas.join('\n');
           var msg = document.getElementById("copyMsg");
           function mostrarCaja() {
             var box = document.getElementById("resumenBox");
@@ -547,10 +980,9 @@
           } else { mostrarCaja(); }
         });
 
-        /* ---------- Arranque ---------- */
-        prodList.appendChild(crearFila());
-        recalcular();
-      })();
+
+      openShipment(db.entries.find(s=>s.id===db.active));
+    })();
     </script>
   </body>
 </html>
