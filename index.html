@@ -11,8 +11,16 @@
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <title>Envíos Panamá · 2.0</title>
+    <title>Envíos Panamá · 2.1</title>
     <style>
+      #editor #bought {width:auto; margin-right:.4rem; accent-color:var(--accent,#24774c)}
+      #shopsJump {margin-top:.8rem}
+      #shopGroups details {margin:.55rem 0}
+      #shopGroups .ledger {padding:.3rem 0}
+      #shopGroups .ledger span {overflow-wrap:anywhere; min-width:0}
+      #shopText {display:block; width:100%; font:inherit; padding:.7rem; border-radius:.7rem; resize:vertical}
+      #knownStoreField[hidden],#shopManual[hidden] {display:none}
+
       :root {
         --bg: #eef2ee;
         --surface: #ffffff;
@@ -366,7 +374,7 @@
       <header>
         <div class="pair">
           <img src="./apple-touch-icon.png" width="36" height="36" alt="">
-          <div class="headTitle"><h1>Envíos Panamá</h1><small>Mis cuentas · v2.0</small></div>
+          <div class="headTitle"><h1>Envíos Panamá</h1><small>Mis cuentas · v2.1</small></div>
         </div>
         <button id="new" class="btn-primary">＋ Nuevo envío</button>
       </header>
@@ -381,7 +389,7 @@
       <div id="warning" class="callout" role="alert" hidden></div>
       <div id="notice" class="notice" role="status" hidden></div>
       <section class="card" id="start" hidden>
-        <p class="tier">Envíos Panamá · 2.0</p>
+        <p class="tier">Envíos Panamá · 2.1</p>
         <h2>¿Cuánto tienes para este envío?</h2>
         <p class="card-sub">Incluye las compras y todos los gastos hasta la entrega en Ciego.</p>
         <form id="newForm" novalidate>
@@ -406,6 +414,7 @@
           </div>
           <div class="spent" aria-hidden="true"><span id="spentBar"></span></div>
           <div class="ledger" id="accounts"></div>
+          <button id="shopsJump" type="button" class="btn">Ver compras por tienda ↓</button>
           <p id="pending"></p>
         </section>
         <section class="card" id="profitCard">
@@ -423,6 +432,11 @@
               <label><input type="radio" name="purpose" value="personal"><span>Consumo propio</span></label>
             </fieldset>
             <label class="full">Producto<input id="name" type="text" placeholder="Ej. Alarma solar" maxlength="120"></label>
+            <label class="full" id="knownStoreField" hidden>Usar una tienda anterior
+              <select id="knownStore"><option value="">Elegir tienda</option></select>
+            </label>
+            <label class="full">Tienda<input id="store" type="text" placeholder="Ej. Beauty Style" maxlength="80"></label>
+            <label class="full"><span><input id="bought" type="checkbox"> Compra confirmada (no solo cotizada)</span></label>
             <label>Cantidad<input id="q" type="text" inputmode="numeric" value="1"></label>
             <label>Compra c/u · USD<input id="u" type="text" inputmode="decimal" placeholder="0.00"></label>
             <label id="saleField">Venta c/u<input id="sale" inputmode="decimal" type="text" placeholder="Por decidir"></label>
@@ -446,6 +460,17 @@
         <section class="card simple" id="listSection" hidden>
           <div class="line"><div class="pair"><h2>Artículos</h2><small id="units"></small></div><button id="showCosts" class="textBtn">Ver gastos ↓</button></div>
           <div id="prodList"></div>
+        </section>
+        <section class="card" id="shopSummary">
+          <div class="line"><h2>Compras por tienda</h2><b id="shopsTotal"></b></div>
+          <p class="card-sub">Solo las compras confirmadas entran en lo gastado. Los gastos del envío y los precios de reventa van aparte.</p>
+          <div id="shopGroups"></div>
+          <p id="shopPending" class="card-sub"></p>
+          <button id="copyShops" type="button" class="btn">Copiar reporte para la gestora</button>
+          <p id="shopCopyStatus" class="card-sub" role="status"></p>
+          <label id="shopManual" hidden>Reporte para copiar
+            <textarea id="shopText" rows="8" readonly></textarea>
+          </label>
         </section>
         <section class="card" id="expenses">
           <div class="line"><h2>Gastos del envío</h2><b id="feeTotal"></b></div>
@@ -687,7 +712,7 @@
       </dialog>
       <section id="config" hidden>
         <section class="card">
-          <h2>Configuración · 2.0</h2>
+          <h2>Configuración · 2.1</h2>
           <p class="minor">Cada envío conserva su presupuesto, sus gastos y su tasa de cambio.</p>
           <label>Paquete habitual<select id="prefPack"><option value="20">20 kg</option><option value="10">10 kg</option></select></label>
           <div class="form-grid">
@@ -736,9 +761,10 @@
         return /^(?:\d+\.?\d*|\.\d+)$/.test(str) && +str<=1e10 ? +str : null;
       }
       const count=v=>Number.isInteger(num(v)) ? num(v) : null;
-      const rowKeys=['name','type','q','u','n','p','w','sale','currency','note'];
+      const rowKeys=['name','type','q','u','n','p','w','sale','currency','note','store','bought'];
+      const tableKeys=rowKeys.slice(1,9);
       const defaults={budget:'',expenseNote:'',deliveryMode:'pending',deliveryCurrency:'USD',pack:'20',freight20:'110',freight10:'',inMensajera:'',delivery:'',commission:'',sent:'',wu:'',aduana:'',inOtros:'',metodo:'auto',tasa:'',reserva:'0',venta:'0',meta:'30',sold:'80',discount:'0',simCost:'10',simRate:'30',localExtra:'0',cookerQty:'0',cookerPrice:'',jellyQty:'0',jellyPrice:''};
-      const mk=(name,q='',u='',n='',p='',note='Pendiente de cotización')=>({name,q,u,n,p,w:'',sale:'',currency:'USD',type:'venta',note});const initial=()=>({demo:false,settings:{},rows:[
+      const mk=(name,q='',u='',n='',p='',note='Pendiente de cotización')=>({name,q,u,n,p,w:'',sale:'',currency:'USD',type:'venta',note,store:'',bought:false});const initial=()=>({demo:false,settings:{},rows:[
         mk('Alarma solar exterior',12,'','','','Cotizar · referencia Cuba $20–25 USD'),
         mk('Máquina para quitar piojos',6,7,3,18,'TodoModa · captura'),
         mk('Cepillo baby hair',24,'','','','Cotizar · confirmar modelo'),
@@ -831,7 +857,8 @@
         const row=r=>{
           if(!r||typeof r.name!=='string')throw Error('Artículo');
           const out=mk('', '', '', '', '', '');
-          for(const k of rowKeys)if(r[k]!=null)out[k]=String(r[k]);
+          for(const k of rowKeys)if(r[k]!=null&&k!=='bought')out[k]=String(r[k]);
+          out.store=shopName(out.store);out.bought=r.bought===true;
           if(!['venta','personal'].includes(out.type)||!['CUP','USD'].includes(out.currency))throw Error('Destino');
           return out;
         };
@@ -851,7 +878,7 @@
         return s;
       }
       function restore(get){
-        const raw=get(storageKey),old=raw?null:get('encargos.panama.historial.v1');
+        const raw=get(storageKey)||(!testing?get('encargos.panama.historial.v2'):null),old=raw?null:get('encargos.panama.historial.v1');
         const data=JSON.parse(raw||old||'{"entries":[]}');
         const entries=data.entries.map(s=>normalize(s,!raw));
         if(new Set(entries.map(s=>s.id)).size!==entries.length)throw Error('Duplicado');
@@ -887,6 +914,76 @@
         if(u!==null&&n*u<=p)return q*u;
         return Math.floor(q/n)*p+(q%n)*(u??0);
       }
+      const cleanLine=v=>String(v??'').normalize('NFC').replace(/[\s\u0000-\u001f]+/gu,' ').trim();
+      const shopName=v=>cleanLine(v).slice(0,80);
+      const shopKey=v=>shopName(v).toLocaleLowerCase('es');
+      const effectiveUnit=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:4});
+      function groupShops(rows){
+        const groups=new Map();
+        let quantity=0,cents=0,pending=0,unassigned=0;
+        for(const r of rows){
+          const q=count(r.q),buy=purchase(r);
+          if(!r.bought||!(q>0)||buy===null||!cleanLine(r.name)){pending++;continue}
+          const key=shopKey(r.store),name=shopName(r.store)||'Sin tienda asignada';
+          if(!groups.has(key))groups.set(key,{key,name,rows:[],cents:0});
+          const g=groups.get(key),subtotal=Math.round((buy+Number.EPSILON)*100);
+          g.rows.push({name:cleanLine(r.name),q,unit:buy/q,cents:subtotal});
+          g.cents+=subtotal;cents+=subtotal;quantity+=q;if(!key)unassigned++;
+        }
+        return {groups:[...groups.values()].sort((a,b)=>a.key&&b.key?a.name.localeCompare(b.name,'es'):a.key?-1:b.key?1:0),quantity,cents,pending,unassigned};
+      }
+      function shopsReport(s,report=groupShops(s.rows)){
+        if(!report.groups.length)return '';
+        const lines=[s.demo?'SIMULACIÓN · No es una compra real':'Compras confirmadas · '+cleanLine(s.title),'Importes en USD'];
+        for(const g of report.groups){
+          lines.push('',g.name+' · subtotal '+money(g.cents/100));
+          for(const r of g.rows)lines.push('• '+r.name+' · '+r.q+' × '+effectiveUnit.format(r.unit)+' c/u · '+money(r.cents/100));
+        }
+        lines.push('','Total gastado en mercancía: '+money(report.cents/100),'Unidades: '+report.quantity);
+        if(report.pending)lines.push('Artículos excluidos por confirmar o completar: '+report.pending+'.');
+        return lines.join('\n');
+      }
+      function previousShops(){
+        const names=new Map();
+        for(const s of [current,...db.entries]){
+          for(const r of s.rows){const name=shopName(r.store),key=shopKey(name);if(key&&!names.has(key))names.set(key,name)}
+        }
+        return [...names.values()].sort((a,b)=>a.localeCompare(b,'es'));
+      }
+      function renderShops(){
+        const report=groupShops(current.rows);
+        text('shopsTotal',money(report.cents/100)+' USD');
+        text('shopPending',[
+          report.pending?report.pending+' artículo(s) por confirmar o completar. No suman al reporte.':'',
+          report.unassigned?report.unassigned+' compra(s) confirmada(s) sin tienda asignada.':''
+        ].filter(Boolean).join(' '));
+        const html=report.groups.map(g=>'<details data-shop="'+esc(g.key)+'"><summary>'+esc(g.name)+' · '+money(g.cents/100)+'</summary><div class="ledger">'+
+          g.rows.map(r=>line(r.name+' · '+r.q+' × '+effectiveUnit.format(r.unit)+' c/u',money(r.cents/100))).join('')+'</div></details>').join('')||
+          '<p class="card-sub">Marca una compra como confirmada al anotar o editar un artículo.</p>';
+        const groups=$('shopGroups');
+        if(groups.dataset.content!==html){
+          const opened=[...groups.querySelectorAll('details[open]')].map(g=>g.dataset.shop);
+          groups.innerHTML=html;groups.dataset.content=html;
+          for(const g of groups.querySelectorAll('details'))g.open=opened.includes(g.dataset.shop);
+        }
+        $('copyShops').hidden=!report.groups.length;
+        if(!$('shopManual').hidden)$('shopText').value=shopsReport(current,report);
+      }
+      $('shopsJump').onclick=()=>$('shopSummary').scrollIntoView();
+      $('copyShops').onclick=async()=>{
+        const s=current,report=shopsReport(s);
+        if(!report)return;
+        try{
+          await navigator.clipboard.writeText(report);
+          if(s!==current)return;
+          $('shopManual').hidden=true;text('shopCopyStatus','Reporte copiado. Ahora puedes pegarlo en WhatsApp.');
+        }catch{
+          if(s!==current)return;
+          $('shopText').value=report;$('shopManual').hidden=false;
+          text('shopCopyStatus','Selecciona y copia el reporte de abajo.');
+          $('shopText').focus();$('shopText').select();
+        }
+      };
       // El mismo cálculo alimenta el formulario, Inicio, la tabla, el historial y la exportación.
       function calculate(s,rows=s.rows){
         const a=s.settings, f=k=>num(a[k]);
@@ -1003,7 +1100,7 @@
       }
       const sandbox=new URLSearchParams(window.location?.search||'').get('prueba');
       const testing=['1','2'].includes(sandbox);
-      const storageKey=testing?'encargos.panama.prueba.'+sandbox:'encargos.panama.historial.v2';
+      const storageKey=testing?'encargos.panama.prueba.'+sandbox:'encargos.panama.historial.v2.1';
       const text=(id,t)=>$(id).textContent=t;
       const price=(v,currency)=>!Number.isFinite(v)?'—':currency==='CUP'?v.toFixed(2)+' CUP':money(v);
       const tone=v=>v===null?'':v< -1e-8?'neg':v>1e-8?'pos':'neutral';
@@ -1106,7 +1203,7 @@
       function lockView(){
         const closed=current.status==='closed';
         $('shipment').classList.toggle('closed',closed);
-        const readButtons=['reopen','analysisJump','goTop','btnCopy','export','showCosts','resumenText'];
+        const readButtons=['reopen','analysisJump','goTop','btnCopy','export','showCosts','resumenText','shopsJump','copyShops'];
         $('shipment').querySelectorAll('input,select,button').forEach(el=>el.disabled=blocked||closed&&!readButtons.includes(el.id));
         const issues=closed?[]:review(current);
         $('closeBtn').disabled=blocked||closed||issues.length>0;
@@ -1133,14 +1230,15 @@
       }
       async function seal(key,s){
         const iv=crypto.getRandomValues(new Uint8Array(12)),data=encode(JSON.stringify(s));
-        const result=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:encode(s.id+'-'+(s.rev+1))},key,data);
+        const result=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:encode('panama-2.1:'+s.id+'-'+(s.rev+1))},key,data);
         const bytes=new Uint8Array(result.byteLength+12);bytes.set(iv);bytes.set(new Uint8Array(result),12);
         let bin='';for(let i=0;i<bytes.length;i+=16384)bin+=String.fromCharCode(...bytes.subarray(i,i+16384));
         return btoa(bin);
       }
       async function unseal(key,{id,rev,box}){
         const bytes=Uint8Array.from(atob(box),c=>c.charCodeAt(0));
-        const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:encode(id+'-'+rev)},key,bytes.slice(12));
+        const decrypt=prefix=>crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:encode(prefix+id+'-'+rev)},key,bytes.slice(12));
+        const clear=await decrypt('panama-2.1:').catch(()=>decrypt(''));
         const s=normalize(JSON.parse(new TextDecoder().decode(clear)));
         if(s.id!==id||s.rev+1!==rev)throw Error('Revisión inválida');
         s.rev=rev;s.dirty=false;return s;
@@ -1282,7 +1380,7 @@
             for(const s of list)fork(s,'Restaurado');
             db.entries.push(...list);openShipment(list[0]);
           });
-        }catch{text('importInfo','Archivo inválido. Selecciona un respaldo JSON de Envíos Panamá 2.0.')}
+        }catch{text('importInfo','Archivo inválido. Selecciona un respaldo JSON de Envíos Panamá.')}
         e.target.value='';
       };
       const dateLabel=iso=>new Date(iso+'T12:00:00').toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'});
@@ -1329,6 +1427,7 @@
       function openShipment(s,write=true){
         if(!s)return;
         current=s;db.active=s.id;
+        $('shopManual').hidden=true;text('shopCopyStatus','');
         loadSettings();drawRows();drawLocal();loadDraft();render();setView('home');
         if(write)save(false);
       }
@@ -1373,7 +1472,7 @@
         for(const type of ['input','change','click','submit']){
           $('shipment').addEventListener(type,e=>{
             if((blocked||current?.status==='closed') && e.target.closest('input,select,button,form') &&
-              !e.target.closest('#reopen,#analysisJump,#goTop,#btnCopy,#export,#showCosts')){
+              !e.target.closest('#reopen,#analysisJump,#goTop,#btnCopy,#export,#showCosts,#shopsJump,#copyShops')){
               e.preventDefault();e.stopImmediatePropagation();
             }
           },true);
@@ -1421,7 +1520,7 @@
       }
       function drawRows(){
         $('rows').innerHTML=current.rows.map((r,i)=>'<tr data-i="'+i+'"><td>'+field(r,'name',i)+field(r,'note',i)+'</td>'+
-          rowKeys.slice(1,-1).map(k=>'<td>'+field(r,k,i)+'</td>').join('')+
+          tableKeys.map(k=>'<td>'+field(r,k,i)+'</td>').join('')+
           ['buy','land','target','profit','margin'].map(k=>'<td data-out="'+k+'"></td>').join('')+'<td>'+controls(i)+'</td></tr>').join('');
       }
       function changed(){if(blocked)return;render();save()}
@@ -1448,7 +1547,8 @@
       function draftField(k,v){
         if(k==='type'){
           for(const input of document.querySelectorAll('input[name=purpose]'))input.checked=input.value===v;
-        }else $(k).value=v??'';
+        }else if(k==='bought')$(k).checked=v===true;
+        else $(k).value=v??'';
       }
       function startDraft(index=-1){
         if(current.status==='closed'||blocked)return;
@@ -1460,6 +1560,11 @@
       function loadDraft(){
         const d=current.draft;
         $('editor').hidden=!d;$('add').hidden=!!d;$('suggestions').hidden=true;
+        if(d){
+          const choices=previousShops();
+          $('knownStoreField').hidden=!choices.length;
+          $('knownStore').innerHTML='<option value="">Elegir tienda</option>'+choices.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
+        }
         text('formError','');
         if(!d)return;
         text('editorTitle',d.index<0?'Anotar artículo':'Editar artículo');
@@ -1496,7 +1601,12 @@
           $('suggestions').hidden=true;changed();
         }
       };
-      $('editor').oninput=e=>{const k=e.target.name==='purpose'?'type':e.target.id;if(rowKeys.includes(k)){current.draft.r[k]=e.target.value;text('formError','');preview();showRate();save()}};
+      $('editor').oninput=e=>{const k=e.target.name==='purpose'?'type':e.target.id;if(rowKeys.includes(k)&&current?.draft){current.draft.r[k]=k==='bought'?e.target.checked:e.target.value;text('formError','');preview();showRate();save()}};
+      $('knownStore').onchange=()=>{
+        if(!current?.draft||blocked||current.status==='closed'||!$('knownStore').value)return;
+        $('store').value=current.draft.r.store=$('knownStore').value;
+        $('knownStore').value='';save();
+      };
       $('showCosts').onclick=()=>$('expenses').scrollIntoView();
       $('cancel').onclick=()=>{current.draft=null;loadDraft();changed()};
       $('editor').onsubmit=e=>{
@@ -1510,7 +1620,9 @@
         else if(r.w!==''&&!(num(r.w)>0))error='Revisa el peso en kg.';
         else if(r.type==='venta'&&r.sale!==''&&num(r.sale)===null)error='Revisa el precio de venta.';
         if(error){text('formError',error);return}
+        r.store=shopName(r.store);
         if(index<0)current.rows.push(r);else current.rows[index]=r;
+        text('shopCopyStatus','');
         current.draft=null;loadDraft();drawRows();changed();window.scrollTo(0,0);
       };
       function showRate(){
@@ -1578,7 +1690,7 @@
         text('feeNote',num(a.commission)>0?'Comisión calculada sobre el dinero enviado · '+money(c.transfer):'');
         text('methodNote',!c.active.length?'':(c.byWeight?'Flete por peso.':'Flete estimado por valor de compra.')+' Los importes por pieza se redondean al mostrarlos.'+(c.kg?' Peso anotado '+c.kg.toFixed(2)+' kg.':''));
         text('closeAmount',money(o.spend));
-        $('listSection').hidden=!current.rows.length;
+        $('listSection').hidden=!current.rows.length;renderShops();
         const quantity=sum(c.active.map(x=>x.q||0));
         text('units',c.active.every(x=>x.q!==null)?quantity+(quantity===1?' unidad':' unidades'):'Cantidad pendiente');
         $('prodList').innerHTML=o.estimate.products.map((x,i)=>{
@@ -1588,6 +1700,7 @@
           const profit=x.profit===null?null:x.profit*x.q;
           return '<div class="item"><div class="line"><strong>'+esc(r.name||'Sin nombre')+' × '+(x.q??'—')+'</strong><b>'+money(x.buy)+'</b></div>'+
             '<p>'+(r.type==='personal'?'Consumo propio':'Para venta · '+price(num(r.sale),r.currency)+' c/u')+'</p>'+
+            '<p>'+esc(shopName(r.store)||'Sin tienda asignada')+' · '+(r.bought?'Compra confirmada':'Compra por confirmar')+'</p>'+
             '<div class="ledger">'+line('Costo en Cuba por unidad',money(x.land))+
             (r.type==='personal'?line('Tu compra con gastos',money(x.land===null?null:x.land*x.q),'total'):
               line('Ganancia sin gastos',gross===null?'—':money(gross/x.q)+' c/u · '+money(gross)+' total')+

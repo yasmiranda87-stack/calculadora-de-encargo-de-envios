@@ -1,5 +1,5 @@
 const namePrefix='panama-envios-';
-const version=namePrefix+'2.0.1';
+const version=namePrefix+'2.1.0';
 const page=new URL('./',self.location.href).href;
 const assets=['./','./manifest.webmanifest','./apple-touch-icon.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{

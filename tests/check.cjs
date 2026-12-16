@@ -17,7 +17,7 @@ const doc={getElementById:element,addEventListener(){},createElement:element,cre
 let store={};
 const local={getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v};
 const make=new Function('document','window','navigator','localStorage','setInterval','setTimeout','fetch',program+
-  '\nreturn {boot,save,restore,normalize,overview,calculate,purchase,shipment,suggested,scenario,mk,example,review,vault,seal,unseal,randomCode,sync,openShipment,combine,showHistory,setView,storageKey,get db(){return db},get current(){return current}};');
+  '\nreturn {boot,save,restore,normalize,overview,calculate,purchase,shipment,suggested,scenario,mk,example,groupShops,shopsReport,review,vault,seal,unseal,randomCode,sync,openShipment,combine,showHistory,setView,storageKey,get db(){return db},get current(){return current}};');
 async function run(){
  const {DatabaseSync}=require('node:sqlite');
  const db=new DatabaseSync(':memory:');
@@ -87,6 +87,39 @@ const old={settings:{mano:'3',otros:0,flete:'4'},rows:[row('xx',1,10,1,20)]};
  $('newAmount').value='500';$('newName').value='Primera prueba';$('newForm').onsubmit(submit());
  s=app.current;assert.equal(s.settings.budget,'500');
  const input=(k,v)=>{const target=$(k);target.value=v;target.oninput({target})};
+ $('add').onclick();
+ for(const [id,value] of Object.entries({name:'Compra de prueba',q:'3',u:'2',store:' Beauty Style '}))$('editor').oninput({target:{id,value}});
+ $('editor').oninput({target:{id:'bought',checked:true}});
+ $('editor').onsubmit(submit());
+ assert.equal(s.rows[0].store,'Beauty Style');assert.equal(s.rows[0].bought,true);
+ assert.match($('shopGroups').innerHTML,/Beauty Style/);assert.equal($('shopsTotal').textContent,'$6.00 USD');
+ $('add').onclick();assert.match($('knownStore').innerHTML,/Beauty Style/);
+ $('knownStore').value='Beauty Style';$('knownStore').onchange();
+ assert.equal(s.draft.r.store,'Beauty Style');
+ $('cancel').onclick();
+ $('prodList').onclick({target:{dataset:{edit:'0'}}});
+ assert.equal($('store').value,'Beauty Style');assert.equal($('bought').checked,true);
+ $('editor').oninput({target:{id:'q',value:'4'}});
+ $('editor').onsubmit(submit());
+ assert.equal($('shopsTotal').textContent,'$8.00 USD');
+ // Pre-2.1 purchase: add the store in place, then recover the saved copy.
+ const prior={name:'Anotación anterior',type:'venta',q:'12',u:'10',n:'',p:'',w:'',sale:'18',currency:'USD',note:'Conservar'};
+ s.rows=[app.normalize({...s,rows:[prior]}).rows[0]];app.openShipment(s);
+ assert.equal(s.rows[0].store,'');
+ $('prodList').onclick({target:{dataset:{edit:'0'}}});
+ assert.equal($('store').value,'');
+ $('editor').oninput({target:{id:'store',value:'Beauty Style'}});
+ $('editor').oninput({target:{id:'bought',checked:true}});
+ $('editor').onsubmit(submit());
+ assert.equal(s.rows.length,1);
+ for(const [key,value] of Object.entries(prior))assert.equal(s.rows[0][key],value);
+ assert.equal(s.rows[0].store,'Beauty Style');
+ assert.equal($('shopsTotal').textContent,'$120.00 USD');
+ const rec=app.restore(key=>store[key]||null).entries.find(x=>x.id===s.id);
+ assert.equal(rec.rows.length,1); assert.equal(rec.rows[0].store,'Beauty Style');
+ assert.equal(rec.rows[0].q,'12'); assert.equal(rec.rows[0].u,'10');
+
+ s.rows=[];app.openShipment(s);
  input('inEnvio','40'); input('inMensajera','10');input('commission','2,5');input('sent','400');
  const add=(name,q,u,sale,personal=false)=>{
    $('add').onclick();
@@ -129,6 +162,53 @@ const old={settings:{mano:'3',otros:0,flete:'4'},rows:[row('xx',1,10,1,20)]};
  assert.equal(conflict.status,409);
  const remote=structuredClone(ss);remote.title='Remoto';remote.rev=3;ss.dirty=true;device.combine([remote]);assert.equal(device.db.entries.length,3);
  assert(device.db.entries.some(s=>s.title==='Remoto'));assert(device.db.entries.some(s=>s.title.includes('Copia local')));
+ const b=shipment('Compras de prueba');
+ b.rows=[
+   {...mk('Alarma',12,10),store:' Todo  Moda ',bought:true,sale:'993.72'},
+   {...mk('Atomizador',6,7,3,18,'nota privada'),store:'TODO MODA',type:'personal',bought:true},
+   {...mk('Alarma',2,9),store:'Otra tienda',bought:true},
+   {...mk('Gelatina',1,5),bought:true},
+   {...mk('Cotización',99,80),store:'Tienda aparte',bought:false},
+   {...mk('Sin precio',2,''),store:'Tienda aparte',bought:true}
+ ];
+ const g=app.groupShops(b.rows);
+ assert.equal(g.quantity,21);assert.equal(g.cents,17900);assert.equal(g.pending,2);
+ assert.equal(g.unassigned,1);assert.equal(g.groups.length,3);
+ assert.equal(g.groups.find(x=>x.key==='todo moda').cents,15600);
+ const report=app.shopsReport(b,g);
+ assert.match(report,/Total gastado en mercancía: \$179.00/);
+ assert.match(report,/Sin tienda asignada/);
+ assert.doesNotMatch(report,/993\.72|nota privada|Cotización|Sin precio|Ganancia/);
+ const modern=app.normalize(JSON.parse(JSON.stringify(b)));
+ assert.equal(modern.rows[0].store,'Todo Moda');assert.equal(modern.rows[0].bought,true);
+ const oldStores={...b,rows:b.rows.map(({store,bought,...r})=>r)};
+ assert.equal(app.normalize(oldStores).rows[0].store,'');
+ assert.equal(app.groupShops(app.normalize(oldStores).rows).cents,0);
+ assert.equal(app.overview(oldStores).spend,app.overview(modern).spend);
+ b.rows[0].u='9';b.rows[0].store='Otra tienda';
+ assert.equal(app.groupShops(b.rows).cents,16700);
+ const vault2=await app.vault(app.randomCode());
+ const proof=await app.seal(vault2.key,b);
+ const put=await send(api,{method:'POST',headers:{Authorization:'Bearer '+vault2.token},body:JSON.stringify({id:b.id,rev:0,box:proof})});
+ assert.ok(put.ok);
+ const pulled=(await read(vault2.token))[0];
+ const recovered=await app.unseal(vault2.key,pulled);
+ const legacyDecrypt=({id,rev,box})=>{
+   const bytes=Uint8Array.from(atob(box),c=>c.charCodeAt(0));
+   return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:new TextEncoder().encode(id+'-'+rev)},vault2.key,bytes.slice(12));
+ };
+ await assert.rejects(legacyDecrypt(pulled));
+ const oldIv=crypto.getRandomValues(new Uint8Array(12));
+ const oldBox=await crypto.subtle.encrypt({name:'AES-GCM',iv:oldIv,additionalData:new TextEncoder().encode(b.id+'-1')},vault2.key,new TextEncoder().encode(JSON.stringify(oldStores)));
+ const legacyPayload={id:b.id,rev:1,box:Buffer.concat([oldIv,new Uint8Array(oldBox)]).toString('base64')};
+ assert.equal((await app.unseal(vault2.key,legacyPayload)).rows[0].store,'');
+ const fallbackStorage=app.restore(k=>k==='encargos.panama.historial.v2'?JSON.stringify({entries:[oldStores],active:b.id}):null);
+ assert.equal(fallbackStorage.entries[0].id,b.id);
+ assert.equal(fallbackStorage.entries[0].rows.length,oldStores.rows.length);
+
+ assert.equal(recovered.rows[0].store,'Otra tienda');assert.equal(recovered.rows[0].bought,true);
+ assert.equal(app.groupShops(recovered.rows).cents,16700);
+ console.log('Tiendas, ofertas, reporte sin reventa, historial previo y recuperación cifrada OK');
  console.log('Cifrado, aislamiento, D1 simulado con SQLite, verificación, conflictos OK');
 }
 run().catch(e=>{console.error(e);process.exitCode=1});
